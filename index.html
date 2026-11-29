@@ -17,18 +17,33 @@ body{font-family:Outfit,system-ui,sans-serif;color:#fff}
 button,input{font-family:inherit;color:#fff}
 button{cursor:pointer}
 #xSnow{position:absolute;inset:0;z-index:20;pointer-events:none}
+#xSnowBack{position:absolute;inset:0;pointer-events:none}
+#xFrost{position:absolute;inset:0;z-index:19;pointer-events:none}
+#xLand{position:absolute;left:0;bottom:0;width:1280px;height:340px;pointer-events:none}
 #sheet,#toast{z-index:34}
-#xLights{position:absolute;left:0;top:-4px;width:1280px;height:34px;z-index:21;pointer-events:none}
-#xLights .xb{animation:xTw 3s ease-in-out infinite}
-#xLights .xb ellipse{filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 12px var(--c))}
-@keyframes xTw{0%,100%{opacity:1}45%{opacity:1}50%{opacity:.25}60%{opacity:1}}
-html.lite #xLights .xb ellipse{filter:none}
-#xCandles{display:inline-flex;gap:7px;align-items:flex-end;height:30px;margin-left:4px}
-#xCandles i{position:relative;width:7px;height:20px;border-radius:2px;background:linear-gradient(#F3E6D0,#D8C3A0);display:block}
-#xCandles i:nth-child(2){height:23px}#xCandles i:nth-child(3){height:18px}#xCandles i:nth-child(4){height:21px}
-#xCandles i b{position:absolute;left:50%;top:-11px;width:7px;height:10px;margin-left:-3.5px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#FFF6C8,#FFB23C 60%,#FF7A1A);opacity:0;transform-origin:50% 100%}
-#xCandles i.on b{opacity:1;animation:xFl 1.4s ease-in-out infinite alternate;box-shadow:0 0 12px 3px rgba(255,180,60,.55)}
-@keyframes xFl{0%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.12,.92) rotate(2deg)}100%{transform:scale(.95,1.08) rotate(-1deg)}}
+.xBall{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;z-index:44;pointer-events:none;background:radial-gradient(circle at 35% 35%,#fff,#DCE6F2 60%,#AFC0D8);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#xMoon{position:absolute;right:120px;top:70px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFFDF2 0 30%,#EDE6CF 60%,#CFC6AA 100%);box-shadow:0 0 40px 12px rgba(255,248,220,.18),0 0 120px 40px rgba(200,210,255,.08);pointer-events:none}
+#xMoon::before{content:'';position:absolute;left:44px;top:20px;width:12px;height:12px;border-radius:50%;background:rgba(150,140,110,.25);box-shadow:-24px 22px 0 -2px rgba(150,140,110,.2),-6px 34px 0 3px rgba(150,140,110,.14)}
+.xShoot{position:absolute;width:140px;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:rotate(-24deg);opacity:0;animation:xSh 1.4s ease-out forwards;pointer-events:none}
+@keyframes xSh{10%{opacity:1}100%{opacity:0;translate:-260px 120px}}
+body.xmas #stage .glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -18px 30px -24px rgba(215,232,255,.35),0 24px 60px rgba(0,0,0,.35)}
+#xLights{position:absolute;left:0;top:-3px;width:1280px;height:44px;z-index:21;pointer-events:none;transform-origin:50% 0;animation:xSway 9s ease-in-out infinite alternate}
+@keyframes xSway{from{transform:rotate(-.12deg)}to{transform:rotate(.12deg)}}
+#xLights svg{position:absolute;left:0;top:0}
+#xLights .xb{animation:xTw 5s ease-in-out infinite}
+#xLights .xb .bulb{filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 10px var(--c))}
+#xLights .xGlow i{position:absolute;width:60px;height:60px;border-radius:50%;opacity:.9}
+@keyframes xTw{0%,100%{opacity:1}46%{opacity:1}50%{opacity:.35}54%{opacity:1}75%{opacity:.85}}
+html.lite #xLights .xb .bulb{filter:none}html.lite #xLights{animation:none}
+#xCandles{display:inline-flex;gap:7px;align-items:flex-end;height:32px;margin-left:6px;padding:0 6px 3px;border-radius:0 0 14px 14px;background:radial-gradient(60px 10px at 50% 100%,rgba(30,90,50,.9),rgba(30,90,50,0))}
+#xCandles i{position:relative;width:8px;height:20px;border-radius:2px 2px 1px 1px;display:block;background:linear-gradient(90deg,#B71E2A,#E0414C 45%,#8E1520);box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+#xCandles i::before{content:'';position:absolute;left:1px;top:2px;width:2px;height:6px;border-radius:2px;background:rgba(255,255,255,.35)}
+#xCandles i::after{content:'';position:absolute;left:50%;top:-4px;width:1.2px;height:4px;margin-left:-.6px;background:#222}
+#xCandles i:nth-child(2){height:23px}#xCandles i:nth-child(3){height:17px}#xCandles i:nth-child(4){height:21px}
+#xCandles i b{position:absolute;left:50%;top:-14px;width:7px;height:12px;margin-left:-3.5px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 78%,#9ED8FF 0 14%,#FFF8D6 22%,#FFC048 55%,rgba(255,120,30,.0) 75%);opacity:0;transform-origin:50% 100%}
+#xCandles i.on{background:linear-gradient(90deg,#B71E2A,#F0545E 45%,#8E1520);box-shadow:inset 0 2px 0 rgba(255,220,180,.5),0 -6px 14px rgba(255,170,60,.25)}
+#xCandles i.on b{opacity:1;animation:xFl 1.7s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px rgba(255,190,80,.9)) drop-shadow(0 0 12px rgba(255,150,40,.6))}
+@keyframes xFl{0%{transform:scale(1) rotate(-2deg)}30%{transform:scale(1.06,.94) rotate(2deg)}60%{transform:scale(.96,1.08) rotate(-1deg)}100%{transform:scale(1.03,.97) rotate(1.5deg)}}
 body.xmas .orb:nth-of-type(1){background:radial-gradient(closest-side,#C8501A 0%,#C8501A99 35%,#C8501A00 100%)!important}
 body.xmas .orb:nth-of-type(2){background:radial-gradient(closest-side,#1E7A4A 0%,#1E7A4A99 35%,#1E7A4A00 100%)!important}
 body.xmas .orb:nth-of-type(3){background:radial-gradient(closest-side,#A0243A 0%,#A0243A99 35%,#A0243A00 100%)!important}
@@ -528,7 +543,9 @@ const STATIONS = [
   { name: 'Radio Sputnik', short: 'SPUT', logo: 'https://yt3.ggpht.com/-MKgxIKQIAOY/AAAAAAAAAAI/AAAAAAAAAAA/Qmoj6SQ1QIE/s288-mo-c-c0xffffffff-rj-k-no/photo.jpg', grad: 'linear-gradient(135deg,#4FC8FF,#1F5FD1)',
     urls: ['https://mdr-284330-0.sslcast.mdr.de/mdr/284330/0/mp3/high/stream.mp3', 'https://mdr-284330-1.sslcast.mdr.de/mdr/284330/1/mp3/high/stream.mp3'] },
   { name: 'MDR Jump', short: 'JUMP', logo: 'https://upload.wikimedia.org/wikipedia/commons/2/24/MDR_Jump_Logo_2022.svg', fit: 'contain', grad: 'linear-gradient(135deg,#FFB547,#F05A1A)',
-    urls: ['https://mdr-284320-0.sslcast.mdr.de/mdr/284320/0/mp3/high/stream.mp3', 'https://mdr-284320-1.sslcast.mdr.de/mdr/284320/1/mp3/high/stream.mp3'] }
+    urls: ['https://mdr-284320-0.sslcast.mdr.de/mdr/284320/0/mp3/high/stream.mp3', 'https://mdr-284320-1.sslcast.mdr.de/mdr/284320/1/mp3/high/stream.mp3'] },
+  ...(((d) => (d.getMonth() === 10 && d.getDate() >= 24) || d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6))(new Date()) ? [{ name: 'Weihnachts-Hits', short: 'XMAS', logo: '', grad: 'linear-gradient(135deg,#E0414C,#7E1520)',
+    urls: ['https://stream.antenne.de/weihnachts-hits/stream/mp3', 'https://mp3channels.webradio.antenne.de/weihnachts-hits'] }] : []),
 ];
 const QUICK = ['Hilf mir tragen', 'Bring Kaffee mit', 'Paket abholen', 'Bin gleich fertig'];
 
@@ -611,6 +628,7 @@ function say(t) {
 let view = 'home';
 function show(v) {
   view = v;
+  try { if (window.XMAS_ON) { XS.ledges = []; setTimeout(snowLedges, 60); setTimeout(snowLedges, 700); } } catch (e) {}
   $('vHome').classList.toggle('hidden', v !== 'home');
   $('vRadio').classList.toggle('hidden', v !== 'radio');
   $('vMat').classList.toggle('hidden', v !== 'mat');
@@ -1622,6 +1640,24 @@ async function walkerAt(g, p) { if (!await goTo(g, p[0], p[1])) return false; sh
 
 /* Mehr als 50 Sachen, die Luigi macht */
 const ACTS = [
+  ['Schneeball werfen', 3, async (g) => {
+    if (!window.XMAS_ON || !XS.ledges.length) return;
+    if (!await walkerAt(g, SPOT.floorR())) return;
+    await showPose(g, 'point', 700); if (!alive(g)) return;
+    const L2 = XS.ledges[Math.floor(Math.random() * XS.ledges.length)], tx = L2.x + L2.w * (.3 + Math.random() * .4), ty = edgeY(L2, tx) - 4;
+    const sx = B.x + 20, sy = B.y + 10, t0 = performance.now(), dur = 800;
+    const ball = document.createElement('i'); ball.className = 'xBall'; $('stage').appendChild(ball);
+    await new Promise((res) => { const step = (now) => { const k = Math.min(1, (now - t0) / dur); const x = sx + (tx - sx) * k, y = sy + (ty - sy) * k - Math.sin(k * Math.PI) * 140; ball.style.transform = 'translate(' + x + 'px,' + y + 'px)'; if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
+    ball.remove();
+    for (let i = 0; i < L2.n; i++) { const px = L2.x + (i + .5) * L2.bw, d = Math.abs(px - tx); if (d < 40) { const take = L2.h[i] * (1 - d / 40) * .8; L2.h[i] -= take; if (take > .5) XS.clumps.push({ x: px, y: edgeY(L2, px) - L2.h[i], vx: (px - tx) * 2.5, vy: -60 - Math.random() * 60, r: .8 + Math.min(2.4, take * .4), o: 1 }); } }
+    try { tone([[220, 0, .08], [180, .03, .1]], 'triangle', 0.08); } catch (e) {}
+    await showPose(g, 'laugh', 1800);
+  }],
+  ['Schneeflocken fangen', 2, async (g) => {
+    if (!window.XMAS_ON) return;
+    if (!await walkerAt(g, SPOT.floorL())) return;
+    snowBurst(60); await showAnim(g, 'cheer', 2600); await showPose(g, 'stars', 1500);
+  }],
   ['Malen', 2, async (g) => { if (!await walkerAt(g, SPOT.floorL())) return; await showPose(g, 'paint', 3500); }],
   ['Kleben', 2, async (g) => { if (!await walkerAt(g, SPOT.floorR())) return; await showPose(g, 'glue', 3000); await showPose(g, 'thumb', 1500); }],
   ['Am Laptop', 2, async (g) => { if (!await walkerAt(g, SPOT.floorR())) return; await showPose(g, 'laptop', 5000); }],
@@ -1883,7 +1919,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.7.1';
+const APP_VERSION = '2.8.0';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -2542,18 +2578,86 @@ function xmasLine(d) {
   return '';
 }
 
-/* ---------- Lichterkette oben ---------- */
+/* ---------- Lichterkette (realistisch: Glasbirnen, Fassungen, verdrillter Draht) ---------- */
 const xLights = document.createElement('div'); xLights.id = 'xLights';
 (() => {
-  let svg = '<svg width="1280" height="34" viewBox="0 0 1280 34"><path d="M-10 4 ' ;
-  const n = 26, pts = [];
-  for (let i = 0; i <= n; i++) { const x = i * 1300 / n - 10; pts.push(x); svg += 'Q ' + (x + 25) + ' 20 ' + (x + 50) + ' 4 '; }
-  svg += '" fill="none" stroke="rgba(30,40,30,.9)" stroke-width="1.6"/>';
-  const cols = ['#FF5A5A', '#FFC93C', '#4CD97B', '#4FB4FF', '#FF8AE2'];
-  for (let i = 0; i < n; i++) { const x = i * 50 + 15; const c = cols[i % cols.length]; svg += '<g class="xb" style="--c:' + c + ';animation-delay:' + (-(i * 0.37) % 3).toFixed(2) + 's"><rect x="' + (x - 2.5) + '" y="9" width="5" height="4" rx="1" fill="#2a2a2a"/><ellipse cx="' + x + '" cy="19" rx="4.6" ry="6.5" fill="' + c + '"/></g>'; }
-  xLights.innerHTML = svg + '</svg>';
+  const cols = [['#FF4A4A', '#FFC2C2'], ['#FFC23C', '#FFF1C4'], ['#3DDC7A', '#C9FFDD'], ['#3FA8FF', '#CDE9FF'], ['#FF7AD9', '#FFD6F4']];
+  const n = 24, sp = 1280 / n;
+  let defs = '<defs>' + cols.map((c, i) => '<radialGradient id="xbg' + i + '" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="' + c[1] + '"/><stop offset=".45" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[0] + '" stop-opacity=".75"/></radialGradient>').join('')
+    + '<linearGradient id="xsock" x1="0" x2="1"><stop offset="0" stop-color="#1b1f1b"/><stop offset=".5" stop-color="#4a524a"/><stop offset="1" stop-color="#151815"/></linearGradient></defs>';
+  let wire1 = 'M-20 3', wire2 = 'M-20 4.5';
+  const pts = [];
+  for (let i = 0; i <= n; i++) { const x = i * sp - 20, sag = 14 + (i % 3) * 3; wire1 += ' Q ' + (x + sp / 2) + ' ' + (3 + sag) + ' ' + (x + sp) + ' 3'; wire2 += ' Q ' + (x + sp / 2) + ' ' + (5 + sag) + ' ' + (x + sp) + ' 4.5'; pts.push([x + sp / 2, 3 + sag * .5 + 1]); }
+  let bulbs = '';
+  pts.forEach(([x, y], i) => {
+    if (x < 0 || x > 1280) return;
+    const ci = i % cols.length, rot = (Math.random() - .5) * 26;
+    bulbs += '<g class="xb" style="--c:' + cols[ci][0] + ';animation-delay:' + (-(Math.random() * 6)).toFixed(2) + 's;animation-duration:' + (4 + Math.random() * 4).toFixed(1) + 's" transform="rotate(' + rot.toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">'
+      + '<rect x="' + (x - 3.2) + '" y="' + y + '" width="6.4" height="6" rx="1.2" fill="url(#xsock)"/>'
+      + '<path class="bulb" d="M' + (x - 4.2) + ' ' + (y + 6) + ' C ' + (x - 6.5) + ' ' + (y + 12) + ' ' + (x - 3.5) + ' ' + (y + 20) + ' ' + x + ' ' + (y + 21) + ' C ' + (x + 3.5) + ' ' + (y + 20) + ' ' + (x + 6.5) + ' ' + (y + 12) + ' ' + (x + 4.2) + ' ' + (y + 6) + ' Z" fill="url(#xbg' + ci + ')"/>'
+      + '<ellipse cx="' + (x - 1.6) + '" cy="' + (y + 11) + '" rx="1" ry="3" fill="rgba(255,255,255,.75)"/></g>';
+  });
+  xLights.innerHTML = '<div class="xGlow"></div><svg width="1280" height="44" viewBox="0 0 1280 44">' + defs
+    + '<path d="' + wire1 + '" fill="none" stroke="#141814" stroke-width="1.5"/><path d="' + wire2 + '" fill="none" stroke="#252b25" stroke-width="1.1"/>' + bulbs + '</svg>';
+  // Lichtschein der Birnen auf dem Hintergrund
+  xLights.querySelector('.xGlow').innerHTML = pts.filter(([x]) => x > 0 && x < 1280).map(([x, y], i) => '<i style="left:' + (x - 30) + 'px;top:' + (y - 12) + 'px;background:radial-gradient(closest-side,' + cols[i % cols.length][0] + '55,transparent)"></i>').join('');
 })();
 $('stage').appendChild(xLights);
+
+/* ---------- Winterlandschaft im Bildschirmschoner ---------- */
+const xLand = document.createElement('canvas'); xLand.id = 'xLand'; xLand.width = 1280; xLand.height = 340;
+$('night2').appendChild(xLand);
+function drawLandscape() {
+  const cx = xLand.getContext('2d'), W = 1280, H = 340; cx.clearRect(0, 0, W, H);
+  const hill = (base, amp, f, ph, top, bot) => {
+    const g = cx.createLinearGradient(0, base - amp, 0, H); g.addColorStop(0, top); g.addColorStop(1, bot);
+    cx.fillStyle = g; cx.beginPath(); cx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 8) cx.lineTo(x, base - amp * (Math.sin(x * f + ph) * .6 + Math.sin(x * f * 2.3 + ph * 1.7) * .4));
+    cx.lineTo(W, H); cx.closePath(); cx.fill();
+  };
+  const tree = (x, y, h, c, snow) => {
+    cx.fillStyle = c; const w = h * .42;
+    for (let l = 0; l < 4; l++) { const ty = y - h + l * h * .2, bw = w * (.45 + l * .2); cx.beginPath(); cx.moveTo(x, ty); cx.lineTo(x - bw, ty + h * .32); cx.lineTo(x + bw, ty + h * .32); cx.closePath(); cx.fill();
+      if (snow) { cx.fillStyle = 'rgba(225,235,250,.6)'; cx.beginPath(); cx.moveTo(x - bw * .85, ty + h * .31); cx.quadraticCurveTo(x - bw * .4, ty + h * .26, x - bw * .15, ty + h * .2); cx.lineTo(x - bw * .05, ty + h * .26); cx.quadraticCurveTo(x - bw * .4, ty + h * .3, x - bw * .85, ty + h * .31); cx.fill(); cx.beginPath(); cx.moveTo(x + bw * .85, ty + h * .31); cx.quadraticCurveTo(x + bw * .5, ty + h * .28, x + bw * .25, ty + h * .24); cx.lineTo(x + bw * .2, ty + h * .28); cx.closePath(); cx.fill(); cx.fillStyle = c; } }
+    cx.fillRect(x - h * .03, y - h * .1, h * .06, h * .12);
+  };
+  const house = (x, y, w, h) => {
+    cx.fillStyle = '#0B0F1C'; cx.fillRect(x, y - h, w, h);
+    cx.beginPath(); cx.moveTo(x - 8, y - h + 2); cx.lineTo(x + w / 2, y - h - w * .45); cx.lineTo(x + w + 8, y - h + 2); cx.closePath(); cx.fill();
+    cx.fillStyle = '#EEF4FF'; cx.beginPath(); cx.moveTo(x - 9, y - h + 1); cx.lineTo(x + w / 2, y - h - w * .45 - 3); cx.lineTo(x + w + 9, y - h + 1); cx.lineTo(x + w + 4, y - h + 4); cx.lineTo(x + w / 2, y - h - w * .45 + 4); cx.lineTo(x - 4, y - h + 4); cx.closePath(); cx.fill();
+    cx.fillStyle = '#0B0F1C'; cx.fillRect(x + w * .7, y - h - w * .4, 8, 18);
+    [[.2, .35], [.6, .35]].forEach(([fx, fy]) => { const wx = x + w * fx, wy = y - h + h * fy; const gl = cx.createRadialGradient(wx + 6, wy + 6, 0, wx + 6, wy + 6, 34); gl.addColorStop(0, 'rgba(255,190,90,.35)'); gl.addColorStop(1, 'rgba(255,190,90,0)'); cx.fillStyle = gl; cx.fillRect(wx - 30, wy - 30, 72, 72); cx.fillStyle = '#FFC46B'; cx.fillRect(wx, wy, 12, 12); cx.fillStyle = '#0B0F1C'; cx.fillRect(wx + 5.4, wy, 1.2, 12); cx.fillRect(wx, wy + 5.4, 12, 1.2); });
+    for (let i = 0; i < 7; i++) { cx.fillStyle = 'rgba(200,210,230,' + (.12 - i * .014) + ')'; cx.beginPath(); cx.arc(x + w * .7 + 4 + i * 6 + Math.sin(i) * 4, y - h - w * .4 - 8 - i * 13, 5 + i * 2.4, 0, 6.29); cx.fill(); }
+  };
+  hill(150, 40, .004, 1, '#4B5C80', '#2A3550');
+  for (let i = 0; i < 26; i++) { const x = (i * 53 + (i * 37) % 41) % W; tree(x, 150 + 22 * Math.sin(x * .004 + 1) * .6 + 18, 34 + (i % 4) * 7, '#16203A', true); }
+  hill(225, 34, .0032, 3, '#AFC0DA', '#7F92B4');
+  house(820, 215, 72, 48); house(930, 222, 54, 38); house(250, 226, 60, 42);
+  for (let i = 0; i < 14; i++) { const x = (i * 97 + 30) % W; if (Math.abs(x - 850) < 130 || Math.abs(x - 280) < 70) continue; tree(x, 232 + 14 * Math.sin(x * .0032 + 3) * .5, 62 + (i % 3) * 14, '#0C1428', true); }
+  hill(300, 26, .0026, 5, '#EEF3FB', '#C3D0E4');
+  // Schneemann
+  const sm = (x, y) => {
+    const ball = (bx, by, r) => { const g = cx.createRadialGradient(bx - r * .35, by - r * .4, r * .1, bx, by, r); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.7, '#DDE6F3'); g.addColorStop(1, '#A9B9D2'); cx.fillStyle = g; cx.beginPath(); cx.arc(bx, by, r, 0, 6.29); cx.fill(); };
+    cx.fillStyle = 'rgba(40,50,80,.25)'; cx.beginPath(); cx.ellipse(x + 8, y + 2, 30, 6, 0, 0, 6.29); cx.fill();
+    ball(x, y - 18, 22); ball(x, y - 50, 16); ball(x, y - 74, 11);
+    cx.strokeStyle = '#3A2A1A'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x - 14, y - 54); cx.lineTo(x - 34, y - 68); cx.moveTo(x + 14, y - 54); cx.lineTo(x + 32, y - 64); cx.stroke();
+    cx.fillStyle = '#B3202B'; cx.fillRect(x - 12, y - 66, 24, 5); cx.fillRect(x + 4, y - 66, 6, 16);
+    cx.fillStyle = '#16181C'; cx.fillRect(x - 10, y - 90, 20, 3); cx.fillRect(x - 7, y - 104, 14, 14);
+    cx.fillStyle = '#16181C'; [[-4, -77], [4, -77]].forEach(([dx, dy]) => { cx.beginPath(); cx.arc(x + dx, y + dy, 1.4, 0, 6.29); cx.fill(); });
+    cx.fillStyle = '#F07A1C'; cx.beginPath(); cx.moveTo(x, y - 74); cx.lineTo(x + 12, y - 72); cx.lineTo(x, y - 71); cx.closePath(); cx.fill();
+    [-56, -46, -36].forEach((dy) => { cx.fillStyle = '#16181C'; cx.beginPath(); cx.arc(x, y + dy, 1.6, 0, 6.29); cx.fill(); });
+  };
+  sm(560, 318);
+
+  const sp = cx.createLinearGradient(0, 270, 0, 340); sp.addColorStop(0, 'rgba(255,255,255,0)'); sp.addColorStop(1, 'rgba(255,255,255,.08)'); cx.fillStyle = sp; cx.fillRect(0, 270, W, 70);
+}
+drawLandscape();
+const xMoon = document.createElement('div'); xMoon.id = 'xMoon'; $('night2').appendChild(xMoon);
+setInterval(() => {   // Sternschnuppe im Bildschirmschoner
+  if (!window.XMAS_ON || view !== 'night2' || Math.random() < .5) return;
+  const st2 = document.createElement('i'); st2.className = 'xShoot'; st2.style.left = (200 + Math.random() * 700) + 'px'; st2.style.top = (40 + Math.random() * 160) + 'px';
+  $('night2').appendChild(st2); setTimeout(() => st2.remove(), 1600);
+}, 9000);
 
 /* ---------- Adventskranz-Kerzen neben „Hallo Mama“ ---------- */
 const xCandles = document.createElement('span'); xCandles.id = 'xCandles';
@@ -2565,11 +2669,53 @@ function paintCandles() {
   xCandles.title = lit ? lit + '. Advent' : 'Advent';
 }
 
-/* ---------- Schnee, der auf den Widgets liegen bleibt ---------- */
+/* ---------- Realistischer Schnee ----------
+   3 Ebenen: hinten (hinter den Widgets, wird vom Glas verschwommen), mitte (landet auf den Widgets),
+   vorne (große, unscharfe Flocken nah an der Kamera). Wind mit Böen.
+   Schneehauben folgen der Rundung der Widgets, rutschen an den Ecken ab, Eiszapfen an den Unterkanten. */
+const xSnowBack = document.createElement('canvas'); xSnowBack.id = 'xSnowBack'; xSnowBack.width = 1280; xSnowBack.height = 800;
+{ const orbs = document.querySelectorAll('#stage > .orb'); const lastOrb = orbs[orbs.length - 1]; if (lastOrb) lastOrb.after(xSnowBack); else $('stage').prepend(xSnowBack); }
 const xSnow = document.createElement('canvas'); xSnow.id = 'xSnow'; xSnow.width = 1280; xSnow.height = 800;
 $('stage').appendChild(xSnow);
-const XS = { flakes: [], ledges: [], last: 0, rectAt: 0, ground: new Float32Array(214), run: false };
+const xFrost = document.createElement('canvas'); xFrost.id = 'xFrost'; xFrost.width = 1280; xFrost.height = 800;
+$('stage').appendChild(xFrost);
 const LITE_SNOW = document.documentElement.classList.contains('lite');
+const XS = { cache: {}, back: [], mid: [], front: [], ledges: [], clumps: [], drops: [], last: 0, rectAt: 0, run: false, t: 0, wind: 0, gust: 0, ground: new Float32Array(321) };
+
+/* vorgerenderte weiche Flocken (schnell auf alten Tablets) */
+const FLAKE = [];
+[1.2, 1.8, 2.6, 3.6, 5, 7, 9.5].forEach((r) => {
+  const c = document.createElement('canvas'), s2 = Math.ceil(r * 2 + 4); c.width = c.height = s2;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(s2 / 2, s2 / 2, 0, s2 / 2, s2 / 2, r + 1.5);
+  const soft = r > 4 ? .25 : r > 2.5 ? .5 : .7;
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(soft, 'rgba(250,252,255,.9)'); gr.addColorStop(1, 'rgba(235,242,255,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(s2 / 2, s2 / 2, r + 1.5, 0, 6.29); g.fill();
+  FLAKE.push({ c, r, s: s2 });
+});
+const pickFlake = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+
+function mkFlake(layer, anyY) {
+  const f = { x: Math.random() * 1400 - 60, y: anyY ? Math.random() * 820 - 20 : -20 - Math.random() * 60, ph: Math.random() * 6.3, layer };
+  if (layer === 0) { f.k = pickFlake(0, 1); f.v = 18 + Math.random() * 18; f.sw = 6 + Math.random() * 8; f.o = .35 + Math.random() * .3; f.d = .35; }
+  else if (layer === 1) { if (!anyY) f.y = -20 - Math.random() * 380; f.k = pickFlake(1, 3); f.v = 34 + Math.random() * 30; f.sw = 10 + Math.random() * 16; f.o = .75 + Math.random() * .25; f.d = .7; }
+  else { f.k = pickFlake(4, 6); f.v = 70 + Math.random() * 60; f.sw = 20 + Math.random() * 30; f.o = .35 + Math.random() * .35; f.d = 1.25; }
+  f.fs = .6 + Math.random() * 1.2;   // Schaukel-Frequenz
+  return f;
+}
+
+/* Rundung: Oberkante eines Widgets an Position px */
+function edgeY(L2, px) {
+  const dx = Math.min(px - L2.x, L2.x + L2.w - px), r = L2.rad;
+  if (dx >= r) return L2.y;
+  if (dx <= 0) return L2.y + r;
+  const a = r - dx; return L2.y + r - Math.sqrt(Math.max(0, r * r - a * a));
+}
+/* wie viel Schnee hält an dieser Stelle? An den Rundungen rutscht er ab */
+function capAt(L2, px) {
+  const dy = edgeY(L2, px) - L2.y;
+  const f = Math.max(0, 1 - dy / (L2.rad * .42));
+  return 15 * Math.pow(f, 1.6) * (L2.w < 260 ? .8 : 1);
+}
 function snowLedges() {
   const st = $('stage').getBoundingClientRect(), k = st.width / 1280;
   const old = XS.ledges; XS.ledges = [];
@@ -2577,78 +2723,208 @@ function snowLedges() {
   document.querySelectorAll('#stage .glass').forEach((el) => {
     if (el.closest('.hidden') || el.offsetParent === null) return;
     const r = el.getBoundingClientRect(); if (r.width < 120 || r.height < 40) return;
-    const x = (r.left - st.left) / k, y = (r.top - st.top) / k, w = r.width / k;
+    const x = (r.left - st.left) / k, y = (r.top - st.top) / k, w = r.width / k, hgt = r.height / k;
     if (y < 60 || y > 760) return;
-    const rad = Math.min(34, parseFloat(getComputedStyle(el).borderTopLeftRadius) || 20);
-    const prev = old.find((o) => Math.abs(o.x - x) < 3 && Math.abs(o.y - y) < 3 && Math.abs(o.w - w) < 3);
-    const bins = Math.max(4, Math.round(w / 6));
-    let h = prev && prev.h.length === bins ? prev.h : null;
-    if (!h) { h = new Float32Array(bins); const seed = Math.random() * 6; for (let i = 0; i < bins; i++) h[i] = 4 + 2.2 * Math.sin(i * .45 + seed) + 1.4 * Math.sin(i * 1.3 + seed * 2) + Math.random() * 1.2; }
-    XS.ledges.push({ x, y, w, rad, h });
+    const rad = Math.min(hgt / 2, parseFloat(getComputedStyle(el).borderTopLeftRadius) || 20);
+    const ck = Math.round(x) + '_' + Math.round(y) + '_' + Math.round(w);
+    const prev = XS.cache[ck] || old.find((o) => Math.abs(o.x - x) < 3 && Math.abs(o.y - y) < 3 && Math.abs(o.w - w) < 3);
+    if (prev) { prev.hgt = hgt; XS.cache[ck] = prev; XS.ledges.push(prev); return; }
+    const n = Math.max(8, Math.round(w / 3)), L2 = { x, y, w, hgt, rad, n, bw: w / n, h: new Float32Array(n), cap: new Float32Array(n), glints: [], icicles: [] };
+    const s1 = Math.random() * 9, s2 = Math.random() * 9;
+    for (let i = 0; i < n; i++) {
+      const px = x + (i + .5) * L2.bw; L2.cap[i] = capAt(L2, px);
+      const u = i / n;
+      const base = 5.5 + 2.2 * Math.sin(u * 7.1 + s1) + 1.3 * Math.sin(u * 17.3 + s2) + .8 * Math.sin(u * 41 + s1 * 2);
+      L2.h[i] = Math.min(L2.cap[i], Math.max(0, base * (.75 + .25 * Math.sin(u * 3.14))));
+    }
+    const sv = SNOW_SAVED[Math.round(x) + '_' + Math.round(y) + '_' + Math.round(w)]; if (sv && sv.length === n) for (let i = 0; i < n; i++) L2.h[i] = Math.min(L2.cap[i], sv[i]);
+    for (let i = 0; i < Math.round(w / 40); i++) L2.glints.push({ u: Math.random(), ph: Math.random() * 6.3, sp: .5 + Math.random() * 1.5 });
+    // Eiszapfen an der Unterkante (nur bei größeren Widgets, nicht über Knöpfen)
+    if (hgt > 120 && y + hgt < 700 && Math.random() < .8) {
+      const cnt = 2 + Math.floor(Math.random() * 4);
+      for (let i = 0; i < cnt; i++) { const side = Math.random() < .5; const off = rad * .9 + Math.random() * Math.min(70, w * .25); L2.icicles.push({ px: side ? x + off : x + w - off, len: 6 + Math.random() * 16, wd: 2.2 + Math.random() * 2.5, drip: Math.random() * 8 }); }
+    }
+    XS.cache[ck] = L2; XS.ledges.push(L2);
   });
 }
-function newFlake(top) {
-  return { x: Math.random() * 1300 - 10, y: top ? -10 - Math.random() * 800 : -10, r: 1.2 + Math.random() * 2.6, v: 22 + Math.random() * 38, ph: Math.random() * 6.3, sw: 8 + Math.random() * 18, o: .55 + Math.random() * .45 };
+function settle(L2, dt) {
+  const h = L2.h, cap = L2.cap, n = L2.n;
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n - 1; i++) {   // Schüttwinkel
+    const d = h[i] - h[i + 1], lim = .9;
+    if (d > lim) { const m = (d - lim) * .3; h[i] -= m; h[i + 1] += m; } else if (-d > lim) { const m = (-d - lim) * .3; h[i + 1] -= m; h[i] += m; }
+  }
+  for (let i = 0; i < n; i++) {
+    if (h[i] > cap[i]) {   // rutscht an der Rundung ab
+      const ex = h[i] - cap[i]; h[i] = cap[i];
+      if (ex > .25 && XS.clumps.length < 40 && Math.random() < .5) { const px = L2.x + (i + .5) * L2.bw; const left = px < L2.x + L2.w / 2; XS.clumps.push({ x: px + (left ? -2 : 2), y: edgeY(L2, px), vx: (left ? -1 : 1) * (8 + Math.random() * 14), vy: 10, r: .8 + Math.min(2.2, ex), o: 1 }); }
+    }
+    h[i] = Math.max(0, h[i] - dt * .0025);   // ganz langsam tauen
+  }
 }
-function snowFrame(t) {
+function drawCap(cx, L2, t) {
+  const n = L2.n, bw = L2.bw;
+  let first = -1, last = -1; for (let i = 0; i < n; i++) if (L2.h[i] > .35) { if (first < 0) first = i; last = i; }
+  if (first < 0) return;
+  const top = [], bot = [];
+  for (let i = first; i <= last; i++) { const px = L2.x + (i + .5) * bw, e = edgeY(L2, px); top.push([px, e - L2.h[i]]); bot.push([px, e + .6]); }
+  const x0 = L2.x + (first + .5) * bw - bw * .5, x1 = L2.x + (last + .5) * bw + bw * .5;
+  // Schatten der Haube auf dem Widget
+  cx.save(); cx.globalAlpha = .28; cx.fillStyle = '#000'; cx.beginPath();
+  bot.forEach(([px, py], i) => (i ? cx.lineTo(px, py + 3.5) : cx.moveTo(px, py + 1)));
+  for (let i = bot.length - 1; i >= 0; i--) cx.lineTo(bot[i][0], bot[i][1]);
+  cx.closePath(); cx.filter = LITE_SNOW ? 'none' : 'blur(2px)'; cx.fill(); cx.restore();
+  // Haube
+  const g = cx.createLinearGradient(0, L2.y - 16, 0, L2.y + 4);
+  g.addColorStop(0, '#FFFFFF'); g.addColorStop(.55, '#F3F7FC'); g.addColorStop(1, '#C9D6E6');
+  cx.fillStyle = g; cx.beginPath();
+  cx.moveTo(x0, edgeY(L2, x0) + .6);
+  // weiche Oberkante (Mittelpunkt-Kurven)
+  cx.lineTo(top[0][0], top[0][1]);
+  for (let i = 1; i < top.length; i++) { const mx = (top[i - 1][0] + top[i][0]) / 2, my = (top[i - 1][1] + top[i][1]) / 2; cx.quadraticCurveTo(top[i - 1][0], top[i - 1][1], mx, my); }
+  cx.lineTo(top[top.length - 1][0], top[top.length - 1][1]);
+  cx.lineTo(x1, edgeY(L2, x1) + .6);
+  for (let i = bot.length - 1; i >= 0; i--) cx.lineTo(bot[i][0], bot[i][1]);
+  cx.closePath(); cx.fill();
+  // Licht von oben
+  cx.strokeStyle = 'rgba(255,255,255,.95)'; cx.lineWidth = 1; cx.beginPath();
+  top.forEach(([px, py], i) => (i ? cx.lineTo(px, py + .5) : cx.moveTo(px, py + .5))); cx.stroke();
+  // Unterseite leicht bläulich (Schatten im Schnee)
+  cx.strokeStyle = 'rgba(150,175,205,.55)'; cx.lineWidth = 1.2; cx.beginPath();
+  bot.forEach(([px, py], i) => (i ? cx.lineTo(px, py - .4) : cx.moveTo(px, py - .4))); cx.stroke();
+  // Glitzern
+  L2.glints.forEach((gl) => {
+    const i = Math.floor(gl.u * n); if (L2.h[i] < 2) return;
+    const a = Math.pow(Math.max(0, Math.sin(t * gl.sp + gl.ph)), 18); if (a < .05) return;
+    const px = L2.x + (i + .5) * bw, py = edgeY(L2, px) - L2.h[i] + 1.5;
+    cx.globalAlpha = a; cx.fillStyle = '#fff'; cx.fillRect(px - 2.5, py - .4, 5, .8); cx.fillRect(px - .4, py - 2.5, .8, 5); cx.globalAlpha = 1;
+  });
+}
+function drawIcicles(cx, L2, t, dt) {
+  const by = L2.y + L2.hgt;
+  L2.icicles.forEach((ic) => {
+    const g = cx.createLinearGradient(0, by, 0, by + ic.len);
+    g.addColorStop(0, 'rgba(235,245,255,.85)'); g.addColorStop(.6, 'rgba(200,225,250,.55)'); g.addColorStop(1, 'rgba(200,225,250,.08)');
+    cx.fillStyle = g; cx.beginPath(); cx.moveTo(ic.px - ic.wd, by - .5); cx.quadraticCurveTo(ic.px - ic.wd * .35, by + ic.len * .5, ic.px, by + ic.len); cx.quadraticCurveTo(ic.px + ic.wd * .4, by + ic.len * .45, ic.px + ic.wd, by - .5); cx.closePath(); cx.fill();
+    cx.strokeStyle = 'rgba(255,255,255,.7)'; cx.lineWidth = .7; cx.beginPath(); cx.moveTo(ic.px - ic.wd * .45, by + 1); cx.lineTo(ic.px - ic.wd * .1, by + ic.len * .6); cx.stroke();
+    ic.drip -= dt; if (ic.drip <= 0) { ic.drip = 6 + Math.random() * 14; XS.drops.push({ x: ic.px, y: by + ic.len, vy: 0, o: 1, grow: .6 }); }
+  });
+}
+function snowFrame(now) {
   if (!XS.run) return;
   requestAnimationFrame(snowFrame);
   if (document.hidden) return;
-  const dt = Math.min(.05, (t - (XS.last || t)) / 1000); XS.last = t;
+  const dt = Math.min(.05, (now - (XS.last || now)) / 1000); XS.last = now; XS.t += dt;
   if (LITE_SNOW && (XS.skip = !XS.skip)) return;
-  if (t - XS.rectAt > 1200) { XS.rectAt = t; snowLedges(); }
-  const cx = xSnow.getContext('2d'); cx.clearRect(0, 0, 1280, 800);
+  const t = XS.t;
+  if (now - XS.rectAt > 1200) { XS.rectAt = now; snowLedges(); }
+  // Wind: langsames Schwanken + gelegentliche Böen
+  if (Math.random() < dt * .05) XS.gust = (Math.random() < .5 ? -1 : 1) * (25 + Math.random() * 35);
+  XS.gust *= Math.pow(.6, dt);
+  XS.wind = 10 * Math.sin(t * .11) + 6 * Math.sin(t * .37 + 1) + XS.gust + (XS.storm || 0);
+  if (XS.storm) XS.storm = Math.max(0, XS.storm - dt * 8);
   const night = view && view.startsWith('night');
-  // Schneehauben
-  if (!night) {
-    cx.fillStyle = 'rgba(255,255,255,.95)'; cx.shadowColor = 'rgba(180,210,255,.55)'; cx.shadowBlur = 6;
-    XS.ledges.forEach((L2) => {
-      const n = L2.h.length, bw = L2.w / n;
-      for (let i = 0; i < n; i++) L2.h[i] = Math.max(0, L2.h[i] - dt * 0.004);   // ganz langsam schmelzen
-      cx.beginPath(); cx.moveTo(L2.x + L2.rad * .55, L2.y + 1);
-      for (let i = 0; i < n; i++) {
-        const bx = L2.x + (i + .5) * bw, edge = Math.min(1, Math.min(bx - L2.x, L2.x + L2.w - bx) / (L2.rad * 1.2));
-        const hh = (L2.h[Math.max(0, i - 1)] + L2.h[i] * 2 + L2.h[Math.min(n - 1, i + 1)]) / 4 * edge;
-        cx.lineTo(bx, L2.y + 1 - hh);
-      }
-      cx.lineTo(L2.x + L2.w - L2.rad * .55, L2.y + 1); cx.closePath(); cx.fill();
-    });
-    cx.shadowBlur = 0;
-    // Schnee am Boden
-    cx.beginPath(); cx.moveTo(0, 800);
-    for (let i = 0; i < XS.ground.length; i++) { XS.ground[i] = Math.max(0, XS.ground[i] - dt * 0.003); cx.lineTo(i * 6, 800 - XS.ground[i]); }
-    cx.lineTo(1280, 800); cx.closePath(); cx.fill();
-  }
-  // Flocken
-  const want = LITE_SNOW ? 45 : (night ? 90 : 75);
-  while (XS.flakes.length < want) XS.flakes.push(newFlake(XS.flakes.length < want / 2 && !XS.started));
+  const want = LITE_SNOW ? [40, 35, 4] : [110, 70, 9];
+  if (XS.extra) want[1] += XS.extra;
+  [XS.back, XS.mid, XS.front].forEach((arr, li) => { while (arr.length < want[li]) arr.push(mkFlake(li, !XS.started)); if (arr.length > want[li] + 40) arr.length = want[li] + 40; });
   XS.started = true;
-  cx.fillStyle = '#fff';
-  for (let i = XS.flakes.length - 1; i >= 0; i--) {
-    const f = XS.flakes[i];
-    const py = f.y; f.y += f.v * dt; f.ph += dt * 1.3;
-    const x = f.x + Math.sin(f.ph) * f.sw;
-    let gone = false;
+
+  // hintere Ebene (hinter den Widgets)
+  const bx = xSnowBack.getContext('2d'); bx.clearRect(0, 0, 1280, 800);
+  XS.back.forEach((f, i) => { move(f, dt); if (f.y > 815 || f.x < -80 || f.x > 1380) { XS.back[i] = mkFlake(0); return; } const F = FLAKE[f.k]; bx.globalAlpha = f.o; bx.drawImage(F.c, f.x + Math.sin(f.ph) * f.sw - F.s / 2, f.y - F.s / 2); });
+  bx.globalAlpha = 1;
+
+  const cx = xSnow.getContext('2d'); cx.clearRect(0, 0, 1280, 800);
+  if (!night) {
+    XS.ledges.forEach((L2) => { settle(L2, dt); drawIcicles(cx, L2, t, dt); drawCap(cx, L2, t); });
+    // Schneewehe am unteren Rand
+    const gd = XS.ground; for (let i = 0; i < gd.length; i++) gd[i] = Math.max(0, gd[i] - dt * .002);
+    for (let p = 0; p < 2; p++) for (let i = 0; i < gd.length - 1; i++) { const d = gd[i] - gd[i + 1]; if (Math.abs(d) > .6) { const m = (Math.abs(d) - .6) * .3 * Math.sign(d); gd[i] -= m; gd[i + 1] += m; } }
+    const gg = cx.createLinearGradient(0, 776, 0, 800); gg.addColorStop(0, 'rgba(255,255,255,.95)'); gg.addColorStop(1, 'rgba(205,220,238,.9)');
+    cx.fillStyle = gg; cx.beginPath(); cx.moveTo(0, 801);
+    for (let i = 0; i < gd.length; i++) cx.lineTo(i * 4, 800 - gd[i]);
+    cx.lineTo(1280, 801); cx.closePath(); cx.fill();
+  }
+  // abrutschende Schneebrocken
+  cx.fillStyle = 'rgba(250,252,255,.95)';
+  for (let i = XS.clumps.length - 1; i >= 0; i--) { const c = XS.clumps[i]; c.vy += 260 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.o -= dt * .6; if (c.y > 810 || c.o <= 0) { XS.clumps.splice(i, 1); continue; } cx.globalAlpha = c.o; cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 6.29); cx.fill(); }
+  // Tropfen von den Eiszapfen
+  for (let i = XS.drops.length - 1; i >= 0; i--) { const d = XS.drops[i]; if (d.grow > 0) { d.grow -= dt; cx.globalAlpha = .7; cx.fillStyle = 'rgba(210,232,255,.9)'; cx.beginPath(); cx.arc(d.x, d.y + 1, 1.3 * (1 - d.grow / .6) + .3, 0, 6.29); cx.fill(); continue; } d.vy += 600 * dt; d.y += d.vy * dt; if (d.y > 810) { XS.drops.splice(i, 1); continue; } cx.globalAlpha = .55; cx.strokeStyle = 'rgba(210,232,255,.9)'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(d.x, d.y - Math.min(8, d.vy * .02)); cx.lineTo(d.x, d.y); cx.stroke(); }
+  cx.globalAlpha = 1;
+  // mittlere Ebene: landet auf den Widgets
+  XS.mid.forEach((f, i) => {
+    const py = f.y; move(f, dt);
+    const x = f.x + Math.sin(f.ph) * f.sw, F = FLAKE[f.k];
+    if (f.y > 815 || f.x < -80 || f.x > 1380) { XS.mid[i] = mkFlake(1); return; }
     if (!night) {
       for (const L2 of XS.ledges) {
-        if (x > L2.x + 4 && x < L2.x + L2.w - 4) {
-          const bi = Math.min(L2.h.length - 1, Math.floor((x - L2.x) / (L2.w / L2.h.length)));
-          const top = L2.y - L2.h[bi];
-          if (py <= top && f.y >= top) {
-            if (Math.random() < .85) { const add = f.r * .9; L2.h[bi] = Math.min(16, L2.h[bi] + add); if (bi > 0) L2.h[bi - 1] = Math.min(16, L2.h[bi - 1] + add * .55); if (bi < L2.h.length - 1) L2.h[bi + 1] = Math.min(16, L2.h[bi + 1] + add * .55); gone = true; break; }
-          }
-          if (f.y > L2.y && f.y < L2.y + 30 && Math.random() < .02) { gone = true; break; }   // hinter dem Widget verschwinden
+        if (x <= L2.x || x >= L2.x + L2.w) continue;
+        const bi = Math.min(L2.n - 1, Math.max(0, Math.floor((x - L2.x) / L2.bw))), surf = edgeY(L2, x) - L2.h[bi];
+        if (py <= surf && f.y >= surf) {
+          if (L2.cap[bi] > .5 && Math.random() < .9) { const add = F.r * .55; L2.h[bi] += add; if (bi > 0) L2.h[bi - 1] += add * .4; if (bi < L2.n - 1) L2.h[bi + 1] += add * .4; XS.mid[i] = mkFlake(1); return; }
+          if (L2.cap[bi] <= .5) { XS.clumps.push({ x, y: surf, vx: (x < L2.x + L2.w / 2 ? -1 : 1) * 10, vy: 20, r: F.r * .5, o: .9 }); XS.mid[i] = mkFlake(1); return; }
         }
+        if (f.y > L2.y + 6 && f.y < L2.y + L2.hgt) { f.o = Math.max(0, f.o - dt * 3); }   // fällt hinter das Widget
       }
-      const gi = Math.max(0, Math.min(XS.ground.length - 1, Math.floor(x / 6)));
-      if (!gone && f.y > 800 - XS.ground[gi]) { XS.ground[gi] = Math.min(18, XS.ground[gi] + f.r * .3); gone = true; }
-    } else if (f.y > 810) gone = true;
-    if (gone) { XS.flakes[i] = newFlake(false); continue; }
-    cx.globalAlpha = f.o; cx.beginPath(); cx.arc(x, f.y, f.r, 0, 6.29); cx.fill();
-  }
+      const gi = Math.max(0, Math.min(XS.ground.length - 1, Math.floor(x / 4)));
+      if (f.y > 800 - XS.ground[gi]) { XS.ground[gi] = Math.min(16, XS.ground[gi] + F.r * .35); XS.mid[i] = mkFlake(1); return; }
+    }
+    if (f.o <= .02) { XS.mid[i] = mkFlake(1); return; }
+    cx.globalAlpha = f.o; cx.drawImage(F.c, x - F.s / 2, f.y - F.s / 2);
+  });
+  // vordere Ebene: groß und unscharf, nah an der Kamera
+  XS.front.forEach((f, i) => { move(f, dt); if (f.y > 830 || f.x < -100 || f.x > 1400) { XS.front[i] = mkFlake(2); return; } const F = FLAKE[f.k]; cx.globalAlpha = f.o; cx.drawImage(F.c, f.x + Math.sin(f.ph) * f.sw - F.s / 2, f.y - F.s / 2); });
   cx.globalAlpha = 1;
 }
-function snowBurst(n) { for (let i = 0; i < (n || 120); i++) XS.flakes.push(newFlake(true)); setTimeout(() => { XS.flakes.length = Math.min(XS.flakes.length, 90); }, 9000); }
+function move(f, dt) { f.y += f.v * dt; f.x += XS.wind * f.d * dt; f.ph += dt * f.fs; }
+function snowBurst(n) { XS.extra = (XS.extra || 0) + (n || 120); setTimeout(() => { XS.extra = Math.max(0, (XS.extra || 0) - (n || 120)); }, 8000); }
+
+/* Eisblumen an den Bildschirmecken (einmal gezeichnet) */
+function drawFrost() {
+  const cx = xFrost.getContext('2d'); cx.clearRect(0, 0, 1280, 800);
+  const corner = (ox, oy, sx, sy) => {
+    const g = cx.createRadialGradient(ox, oy, 0, ox, oy, 200); g.addColorStop(0, 'rgba(225,238,255,.13)'); g.addColorStop(1, 'rgba(225,238,255,0)');
+    cx.fillStyle = g; cx.fillRect(ox - 230, oy - 230, 460, 460);
+    const branch = (x, y, a, len, d) => {
+      if (d > 5 || len < 3) return;
+      const x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
+      cx.globalAlpha = .045 + .05 * (5 - d) / 5; cx.lineWidth = Math.max(.3, .9 - d * .14);
+      cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.stroke();
+      const n = 2 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < n; i++) branch(x + (x2 - x) * (i + 1) / (n + 1), y + (y2 - y) * (i + 1) / (n + 1), a + (Math.random() < .5 ? -1 : 1) * (.5 + Math.random() * .5), len * (.35 + Math.random() * .25), d + 1);
+      branch(x2, y2, a + (Math.random() - .5) * .5, len * .7, d + 1);
+    };
+    cx.strokeStyle = '#EAF3FF';
+    for (let i = 0; i < 16; i++) { const a = Math.atan2(sy, sx) + (Math.random() - .5) * 1.6; branch(ox + (Math.random() - .5) * 40, oy + (Math.random() - .5) * 40, a, 18 + Math.random() * 38, 0); }
+    cx.globalAlpha = 1;
+  };
+  corner(0, 800, 1, -1); corner(1280, 800, -1, -1); corner(0, 0, 1, 1); corner(1280, 0, -1, 1);
+}
+drawFrost();
+
+/* Schnee bleibt auch nach Neustart/Update liegen */
+function snowKey(L2) { return Math.round(L2.x) + '_' + Math.round(L2.y) + '_' + Math.round(L2.w); }
+const SNOW_SAVED = store.get('snowSave', {}) || {};
+setInterval(() => { if (!XS.run || !XS.ledges.length) return; const o = {}; XS.ledges.forEach((L2) => { o[snowKey(L2)] = Array.from(L2.h, (v) => Math.round(v * 10) / 10); }); store.set('snowSave', o); }, 30000);
+
+/* Antippen schüttelt den Schnee vom Widget */
+document.addEventListener('pointerdown', (e) => {
+  if (!XS.run || !XS.ledges.length) return;
+  const st = $('stage').getBoundingClientRect(), k = st.width / 1280, x = (e.clientX - st.left) / k, y = (e.clientY - st.top) / k;
+  const L2 = XS.ledges.find((l) => x > l.x && x < l.x + l.w && y > l.y - 10 && y < l.y + l.hgt); if (!L2) return;
+  const near = Math.max(0, 1 - (y - L2.y) / 140);   // nah an der Oberkante → mehr fällt runter
+  let amt = 0;
+  for (let i = 0; i < L2.n; i++) {
+    const px = L2.x + (i + .5) * L2.bw, dist = Math.abs(px - x) / L2.w, f = (.25 + .5 * near) * Math.max(.3, 1 - dist * 1.4);
+    const take = L2.h[i] * f; L2.h[i] -= take; amt += take;
+    if (take > .6 && XS.clumps.length < 140 && Math.random() < .55) XS.clumps.push({ x: px, y: edgeY(L2, px) - L2.h[i] - take * .5, vx: (Math.random() - .5) * 30, vy: -20 - Math.random() * 40 * near, r: .7 + Math.min(2.6, take * .4), o: 1 });
+  }
+}, true);
+
+/* Wind weht feinen Pulverschnee von den Hauben */
+setInterval(() => {
+  if (!XS.run || Math.abs(XS.wind) < 26 || (view && view.startsWith('night'))) return;
+  XS.ledges.forEach((L2) => { for (let j = 0; j < 3; j++) { const i = Math.floor(Math.random() * L2.n); if (L2.h[i] < 3) continue; const px = L2.x + (i + .5) * L2.bw; L2.h[i] -= .25; XS.clumps.push({ x: px, y: edgeY(L2, px) - L2.h[i], vx: XS.wind * 1.4, vy: -8 - Math.random() * 10, r: .5 + Math.random() * .7, o: .8 }); } });
+}, 120);
 
 /* ---------- Jingle Bells (gemeinfrei) als Timer-Wecker ---------- */
 function sndJingle() {
@@ -2755,7 +3031,7 @@ FX.geschenke = () => {
   const P = Array.from({ length: 28 }, () => ({ x: rnd2(40, 1240), y: rnd2(-700, -40), s: rnd2(26, 46), v: rnd2(160, 260), r: rnd2(-.4, .4), vr: rnd2(-1.5, 1.5), c: cols[Math.floor(Math.random() * cols.length)] }));
   let last = 0; fxCanvas(5200, (cx, t) => { const dt = t - last; last = t; P.forEach((p) => { p.y += p.v * dt; p.r += p.vr * dt; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); const s2 = p.s; cx.fillStyle = p.c[0]; cx.fillRect(-s2 / 2, -s2 / 2, s2, s2); cx.fillStyle = p.c[1]; cx.fillRect(-s2 / 10, -s2 / 2, s2 / 5, s2); cx.fillRect(-s2 / 2, -s2 / 10, s2, s2 / 5); cx.beginPath(); cx.ellipse(-s2 / 6, -s2 / 2 - 4, s2 / 6, s2 / 10, -.5, 0, 6.29); cx.ellipse(s2 / 6, -s2 / 2 - 4, s2 / 6, s2 / 10, .5, 0, 6.29); cx.fill(); cx.restore(); }); });
 };
-FX.schneesturm = () => { snowBurst(260); const st = $('stage'); st.classList.add('xWind'); setTimeout(() => st.classList.remove('xWind'), 6000); };
+FX.schneesturm = () => { snowBurst(220); XS.storm = 90; const st = $('stage'); st.classList.add('xWind'); setTimeout(() => st.classList.remove('xWind'), 6000); };
 FX.advent = () => showAdvent(new Date().getMonth() === 11 ? Math.min(24, new Date().getDate()) : 1, true);
 FX.weihnachtsgruss = () => { popup('Frohe Weihnachten!', 'Schöne Feiertage im Bastelraum – von Odin und Luigi.', 12); setTimeout(() => FX.schlitten(), 600); setTimeout(() => snowBurst(160), 300); };
 
@@ -2764,7 +3040,7 @@ let xmasT = 0;
 function applyXmas() {
   const on = xmasOn(); window.XMAS_ON = on;
   document.body.classList.toggle('xmas', on);
-  xLights.style.display = on ? '' : 'none'; xSnow.style.display = on ? '' : 'none'; xCandles.style.display = on ? '' : 'none';
+  xLights.style.display = on ? '' : 'none'; xSnow.style.display = on ? '' : 'none'; xSnowBack.style.display = on ? '' : 'none'; xFrost.style.display = on ? '' : 'none'; xLand.style.display = on ? '' : 'none'; xCandles.style.display = on ? '' : 'none';
   if (on) { paintCandles(); if (!XS.run) { XS.run = true; XS.last = 0; requestAnimationFrame(snowFrame); } }
   else XS.run = false;
   try { bigSprite.last = ''; miniSprite.last = ''; } catch (e) {}
