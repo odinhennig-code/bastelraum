@@ -644,6 +644,7 @@ let view = 'home';
 function show(v) {
   view = v;
   try { if (window.XMAS_ON) { XS.ledges = []; setTimeout(snowLedges, 60); setTimeout(snowLedges, 700); } } catch (e) {}
+  try { xLights.style.opacity = v === 'night' ? '.3' : ''; } catch (e) {}
   $('vHome').classList.toggle('hidden', v !== 'home');
   $('vRadio').classList.toggle('hidden', v !== 'radio');
   $('vMat').classList.toggle('hidden', v !== 'mat');
@@ -1949,7 +1950,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.8.4';
+const APP_VERSION = '2.8.5';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
