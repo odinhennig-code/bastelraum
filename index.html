@@ -295,6 +295,18 @@ header{display:flex;justify-content:space-between;align-items:flex-start}
 .view{flex:1;min-height:0}
 .grid3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;height:100%}
 .col{display:flex;flex-direction:column;gap:20px;min-height:0}
+#vKasse:not(.hidden){position:fixed;left:0;top:0;width:1280px;height:800px;z-index:25;display:flex;flex-direction:column;gap:14px;padding:18px 22px 22px;background:radial-gradient(900px 500px at 10% -10%,rgba(200,80,30,.22),transparent 70%),radial-gradient(800px 500px at 100% 110%,rgba(30,120,74,.2),transparent 70%),#0B0C10}
+.kBar{display:flex;align-items:center;gap:14px;height:56px}
+.kBrand{display:flex;align-items:baseline;gap:12px}.kBrand b{font-size:30px;font-weight:700}.kBrand span{font-size:20px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+#kToday{font-size:15px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.07);padding:8px 14px;border-radius:999px}
+.kBb{height:48px;padding:0 20px;border-radius:999px;font-size:15px}
+.kExit{background:rgba(255,120,90,.18)}
+#vKasse .kWrap{flex:1;min-height:0}
+#vKasse .kLeft{flex:2.1}#vKasse .kRight{flex:1}
+#vKasse #kGrid{grid-template-columns:repeat(5,1fr);gap:12px}
+#vKasse .kP b{font-size:16px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}#vKasse .kP span{font-size:16px}
+#vKasse .kTot b{font-size:44px}#vKasse .kPayBtn{height:68px;font-size:21px}
+#vKasse .kOv{inset:0;z-index:30}
 .kWrap{display:flex;gap:18px;height:100%}
 .kLeft{flex:1.65;border-radius:34px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .kRight{flex:1;border-radius:34px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -497,9 +509,14 @@ input.field::placeholder{color:rgba(255,255,255,.5)}
 
     <!-- ================= MATERIAL ================= -->
     <div id="vKasse" class="view hidden">
+      <div class="kBar">
+        <div class="kBrand"><b>Kasse</b><span id="kClock"></span></div>
+        <span id="kToday"></span>
+        <span style="flex:1"></span>
+        <button id="kCalcBtn" class="gb kBb">Taschenrechner</button><button id="kRepBtn" class="gb kBb">Tagesabschluss</button><button id="kExit" class="gb kBb kExit">Kasse beenden</button>
+      </div>
       <div class="kWrap">
         <section class="glass fade kLeft">
-          <div class="kHead"><b>Kasse</b><span id="kToday"></span><span style="flex:1"></span><button id="kCalcBtn" class="gb kHb">Rechner</button><button id="kRepBtn" class="gb kHb">Tagesabschluss</button></div>
           <div id="kGrid"></div>
           <div class="kHint">Antippen = verkaufen · Lange drücken = bearbeiten</div>
         </section>
@@ -763,7 +780,7 @@ function show(v) {
   $('night2').classList.toggle('hidden', v !== 'night2');
   document.querySelectorAll('#dock button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
   tick();
-  $('luigi').classList.toggle('hidden', v.startsWith('night'));
+  $('luigi').classList.toggle('hidden', v.startsWith('night') || v === 'kasse');
   try { if (window.BastelOS) BastelOS.setBrightness(v.startsWith('night') ? 0.15 : -1); } catch (e) {}
   try { if (window.BastelOS && BastelOS.setMotionWatch) BastelOS.setMotionWatch(v.startsWith('night')); } catch (e) {}
 }
@@ -2064,7 +2081,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.9.3';
+const APP_VERSION = '2.9.4';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -3505,6 +3522,8 @@ $('kEdSave').onclick = () => {
   try { kSaveProducts(P); } catch (e) { K.edit.img = ''; kSaveProducts(P); say('Foto zu groß – ohne Foto gespeichert'); }
   $('kEd').classList.add('hidden'); kRender();
 };
+$('kExit').onclick = () => show('home');
+setInterval(() => { if (view === 'kasse') { const d = new Date(); $('kClock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); } }, 1000);
 $('kEdDel').onclick = () => { const b = $('kEdDel'); if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Wirklich löschen?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Löschen'; }, 3000); return; } kSaveProducts(kProducts().filter((p) => p.id !== K.edit.id)); K.cart = K.cart.filter((c) => c.id !== K.edit.id); $('kEd').classList.add('hidden'); b.classList.remove('arm'); b.textContent = 'Löschen'; kRender(); };
 kRender();
 
