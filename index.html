@@ -297,10 +297,10 @@ header{display:flex;justify-content:space-between;align-items:flex-start}
 .grid3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;height:100%}
 .col{display:flex;flex-direction:column;gap:20px;min-height:0}
 #vKasse:not(.hidden){position:fixed;left:0;top:0;width:1280px;height:800px;z-index:25;display:flex;flex-direction:column;gap:14px;padding:18px 22px 22px;background:radial-gradient(900px 500px at 10% -10%,rgba(200,80,30,.22),transparent 70%),radial-gradient(800px 500px at 100% 110%,rgba(30,120,74,.2),transparent 70%),#0B0C10}
-.kBar{display:flex;align-items:center;gap:14px;height:56px}
+.kBar{display:flex;align-items:center;gap:10px;height:56px;min-width:0}.kBar button,.kBar span{white-space:nowrap}
 .kBrand{display:flex;align-items:baseline;gap:12px}.kBrand b{font-size:30px;font-weight:700}.kBrand span{font-size:20px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
 #kToday{font-size:15px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.07);padding:8px 14px;border-radius:999px}
-.kBb{height:48px;padding:0 20px;border-radius:999px;font-size:15px}
+.kBb{height:48px;padding:0 16px;border-radius:999px;font-size:15px}
 .kExit{background:rgba(255,120,90,.18)}
 #vKasse .kWrap{flex:1;min-height:0}
 #vKasse .kLeft{flex:2.1}#vKasse .kRight{flex:1}
@@ -342,6 +342,10 @@ body.kbOpen .kOv{align-items:flex-start;padding-top:24px}
 .kfCtl{display:flex;align-items:center;gap:8px}.kfCtl button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px}.kfCtl b{min-width:26px;text-align:center;font-size:20px}
 .kfC span{font-size:12.5px;color:rgba(255,255,255,.55)}
 #kpWarn{color:#FFB25A;font-size:14px;min-height:0}
+.kMoveBox{width:1000px}
+#mvChips{display:flex;flex-wrap:wrap;gap:8px}#mvChips button{height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:14.5px}#mvChips button.on{background:#fff;color:#111}
+#mvPad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}#mvPad button{height:62px;border-radius:16px;border:0;background:rgba(255,255,255,.09);color:#fff;font-size:24px}
+.arRow.mv,.hsRow.mv{color:#C7B8FF}
 .kWrap{display:flex;gap:18px;height:100%}
 .kLeft{flex:1.65;border-radius:34px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .kRight{flex:1;border-radius:34px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -611,7 +615,7 @@ input.field::placeholder{color:rgba(255,255,255,.5)}
         <span id="kToday"></span>
         <button id="kDrawer" class="kDrawer"></button>
         <span style="flex:1"></span>
-        <button id="kCalcBtn" class="gb kBb">Taschenrechner</button><button id="kRepBtn" class="gb kBb">Tagesabschluss</button><button id="kArchBtn" class="gb kBb">Archiv</button><button id="kExit" class="gb kBb kExit">Kasse beenden</button>
+        <button id="kMoveBtn" class="gb kBb">Geld rein/raus</button><button id="kCalcBtn" class="gb kBb">Rechner</button><button id="kRepBtn" class="gb kBb">Abschluss</button><button id="kArchBtn" class="gb kBb">Archiv</button><button id="kExit" class="gb kBb kExit">Beenden</button>
       </div>
       <div class="kWrap">
         <section class="glass fade kLeft">
@@ -630,6 +634,19 @@ input.field::placeholder{color:rgba(255,255,255,.5)}
         <div class="kfHint">Zähl kurz, wie viel Wechselgeld in der Kasse ist. Dann weiß die Kasse immer, wie viel Bargeld drin ist.</div>
         <div id="kfGrid"></div>
         <div style="display:flex;gap:10px;margin-top:14px"><button id="kfSkip" class="gb kHb" style="height:52px;padding:0 22px">Ohne Wechselgeld starten</button><span style="flex:1"></span><button id="kfOk" class="kPayBtn" style="width:auto;padding:0 34px;margin:0">Kasse starten</button></div>
+      </div></div>
+      <div id="kMove" class="kOv hidden"><div class="kBox kMoveBox">
+        <div class="kHead"><b>Geld rein / raus</b><span id="mvKind" class="kMode"><button data-k="entnahme" class="on">Rausnehmen</button><button data-k="einlage">Reinlegen</button></span><span style="flex:1"></span><button id="mvCancel" class="gb kHb">Abbrechen</button></div>
+        <div class="kpCols">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="kpLine big"><span>Betrag</span><b id="mvAmt">0 €</b></div>
+            <span class="muted" style="font-size:14px">Wofür?</span>
+            <div id="mvChips"></div>
+            <input id="mvReason" class="kIn" placeholder="Oder eigenen Grund eintippen" autocomplete="off">
+            <div id="mvInfo" class="muted" style="font-size:14px"></div>
+          </div>
+          <div><div id="mvPad"><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k=",">,</button><button data-k="0">0</button><button data-k="⌫">⌫</button></div><button id="mvOk" class="kPayBtn">Geld rausnehmen</button></div>
+        </div>
       </div></div>
       <div id="kPayOv" class="kOv hidden"><div class="kBox kPayBox">
         <div class="kHead"><b>Bezahlen</b><span id="kpMode" class="kMode"><button data-m="bar" class="on">Bar</button><button data-m="karte">Karte / PayPal</button></span><span style="flex:1"></span><button id="kpClose" class="gb kHb">Zurück</button></div>
@@ -2192,7 +2209,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '3.1.0';
+const APP_VERSION = '3.1.2';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -3500,7 +3517,7 @@ function kRender() {
   $('kSum').textContent = keur(kTotal());
   $('kPay').disabled = !K.cart.length;
   const today = kSales().filter((s2) => new Date(s2.at).toDateString() === new Date().toDateString());
-  $('kToday').textContent = 'Heute: ' + today.filter((s2) => !s2.storno).length + ' Verkäufe · ' + keur(today.reduce((a, s2) => a + s2.total, 0));
+  $('kToday').textContent = today.filter((s2) => !s2.storno).length + ' Verkäufe · ' + keur(today.reduce((a, s2) => a + s2.total, 0));
   try { const cd = cashInDrawer(); $('kDrawer').innerHTML = cd == null ? 'Wechselgeld zählen' : 'In der Kasse: <b>' + keur(cd) + '</b>'; } catch (e) {}
 }
 function kAdd(id) {
@@ -3615,9 +3632,10 @@ function kReport() {
   const sum = S.reduce((a, s2) => a + s2.total, 0), tips = S.reduce((a, s2) => a + (s2.tip || 0), 0);
   const per = {}; S.forEach((s2) => s2.items.forEach((it) => { per[it.name] = per[it.name] || [0, 0]; per[it.name][0] += it.qty; per[it.name][1] += it.qty * it.price; }));
   const start = (floatToday() || { amount: 0 }).amount, cardSum = S.filter((x) => x.pay === 'karte').reduce((a, x) => a + x.total, 0);
-  $('krBody').innerHTML = '<div class="krTop"><div><span>Umsatz</span><b>' + keur(sum) + '</b></div><div><span>Verkäufe</span><b>' + S.length + '</b></div><div><span>Bargeld in der Kasse</span><b>' + keur(start + sum - cardSum + tips) + '</b>' + (cardSum ? '<span>davon Karte: ' + keur(cardSum) + '</span>' : '') + '</div></div>'
+  $('krBody').innerHTML = '<div class="krTop"><div><span>Umsatz</span><b>' + keur(sum) + '</b></div><div><span>Verkäufe</span><b>' + S.length + '</b></div><div><span>Bargeld in der Kasse</span><b>' + keur(start + sum - cardSum + tips + movesOn().reduce((a, m) => a + moveDelta(m), 0)) + '</b>' + (cardSum ? '<span>davon Karte: ' + keur(cardSum) + '</span>' : '') + '</div></div>'
     + '<div class="krCols"><div><h4>Verkaufte Produkte</h4>' + (Object.keys(per).length ? Object.entries(per).sort((a, b) => b[1][1] - a[1][1]).map(([n, [q, v]]) => '<div class="krL"><span>' + q + '× ' + esc(n) + '</span><b>' + keur(v) + '</b></div>').join('') : '<div class="kEmpty">Noch nichts verkauft</div>') + '</div>'
     + '<div><h4>Letzte Verkäufe</h4>' + S.slice(-12).reverse().map((s2) => '<div class="krL"><span>' + new Date(s2.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' · ' + s2.items.reduce((a, i) => a + i.qty, 0) + ' Teile' + (s2.pay === 'karte' ? ' · Karte' : '') + (s2.tip ? ' · +' + keur(s2.tip) + ' Tip' : '') + '</span><b>' + keur(s2.total) + '</b></div>').join('') + '</div></div>'
+    + (movesOn().length ? '<div style="margin-top:14px"><h4 style="margin:0 0 8px;font-size:14px;color:rgba(255,255,255,.55);font-weight:500">Geld rein / raus</h4>' + movesOn().map((m) => '<div class="krL"><span>' + new Date(m.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' · ' + esc(m.reason) + '</span><b style="color:' + (m.kind === 'einlage' ? '#7CE38B' : '#FF9A8F') + '">' + (m.kind === 'einlage' ? '+' : '−') + keur(m.amount) + '</b></div>').join('') + '</div>' : '')
     + '<div class="krFloat">Wechselgeld zu Beginn: <b>' + keur(start) + '</b> <button id="krFloatEd" class="gb kHb" style="margin-left:10px">Ändern</button></div>';
   $('krFloatEd').onclick = () => { $('kRep').classList.add('hidden'); openFloat(true); };
   $('kRep').classList.remove('hidden');
@@ -3728,11 +3746,13 @@ function renderArchiv() {
   const sum = S.reduce((a, s2) => a + s2.total, 0), card = S.filter((s2) => s2.pay === 'karte').reduce((a, s2) => a + s2.total, 0), st = S.filter((s2) => s2.storno);
   $('arTiles').innerHTML = [['Umsatz', keur(sum)], ['Bar', keur(sum - card)], ['Karte', keur(card)], ['Verkäufe', String(S.filter((s2) => !s2.storno).length)], ['Stornos', String(st.length)]].map(([a, b]) => '<div class="arT"><span>' + a + '</span><b>' + b + '</b></div>').join('');
   const days = {}; S.forEach((s2) => { const k = new Date(s2.at).toDateString(); (days[k] = days[k] || []).push(s2); });
+  kMoves().filter((m) => { const d = new Date(m.at); return d.getMonth() === arM.getMonth() && d.getFullYear() === arM.getFullYear(); }).forEach((m) => { const k = new Date(m.at).toDateString(); (days[k] = days[k] || []).push(Object.assign({ move: true, total: 0, items: [] }, m)); });
+  Object.values(days).forEach((L2) => L2.sort((a, b) => a.at - b.at));
   const keys = Object.keys(days).sort((a, b) => new Date(b) - new Date(a));
   $('arDays').innerHTML = keys.length ? keys.map((k) => {
     const L2 = days[k], t = L2.reduce((a, s2) => a + s2.total, 0);
-    return '<details class="arDay"><summary><b>' + new Date(k).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + '</b><span>' + L2.filter((s2) => !s2.storno).length + ' Verkäufe</span><em>' + keur(t) + '</em></summary>'
-      + L2.map((s2) => '<div class="arRow' + (s2.storno ? ' st' : '') + '"><span class="n">#' + (s2.no || '–') + '</span><span class="t">' + new Date(s2.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + '</span><span class="i">' + esc(s2.storno ? 'Storno von Beleg #' + s2.ref : saleItems(s2)) + '</span><span class="p">' + payLabel(s2) + '</span><b>' + keur(s2.total) + '</b></div>').join('') + '</details>';
+    return '<details class="arDay"><summary><b>' + new Date(k).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + '</b><span>' + L2.filter((s2) => !s2.storno && !s2.move).length + ' Verkäufe</span><em>' + keur(t) + '</em></summary>'
+      + L2.map((s2) => s2.move ? '<div class="arRow mv"><span class="n">#' + s2.no + '</span><span class="t">' + new Date(s2.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + '</span><span class="i">' + (s2.kind === 'einlage' ? 'Einlage: ' : 'Entnahme: ') + esc(s2.reason) + '</span><span class="p">Kasse</span><b>' + (s2.kind === 'einlage' ? '+' : '−') + keur(s2.amount) + '</b></div>' : '<div class="arRow' + (s2.storno ? ' st' : '') + '"><span class="n">#' + (s2.no || '–') + '</span><span class="t">' + new Date(s2.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + '</span><span class="i">' + esc(s2.storno ? 'Storno von Beleg #' + s2.ref : saleItems(s2)) + '</span><span class="p">' + payLabel(s2) + '</span><b>' + keur(s2.total) + '</b></div>').join('') + '</details>';
   }).join('') : '<div class="hsEmpty">In diesem Monat gibt es noch keine Verkäufe.</div>';
 }
 $('arPrev').onclick = () => { arM.setMonth(arM.getMonth() - 1); renderArchiv(); };
@@ -3753,8 +3773,13 @@ async function makePdf() {
   // Tagessummen
   const days = {}; S.forEach((s2) => { const k = new Date(s2.at).toLocaleDateString('de-DE'); days[k] = days[k] || [0, 0, 0]; days[k][0] += s2.total; if (s2.pay === 'karte') days[k][1] += s2.total; if (!s2.storno) days[k][2]++; });
   doc.setFontSize(13); doc.text('Tagessummen', 14, doc.lastAutoTable.finalY + 10);
+  const MVS = kMoves().filter((m) => { const d = new Date(m.at); return d.getMonth() === arM.getMonth() && d.getFullYear() === arM.getFullYear(); }).sort((a, b) => a.at - b.at);
+  const mvOf = (d) => MVS.filter((m) => new Date(m.at).toLocaleDateString('de-DE') === d).reduce((a, m) => a + moveDelta(m), 0);
+  MVS.forEach((m) => { const k = new Date(m.at).toLocaleDateString('de-DE'); days[k] = days[k] || [0, 0, 0]; });
   const FL = store.get('kFloats', {}) || {}; const flOf = (d) => { const k = Object.keys(FL).find((x) => new Date(x).toLocaleDateString('de-DE') === d); return k ? FL[k].amount : 0; };
-  doc.autoTable({ startY: doc.lastAutoTable.finalY + 13, head: [['Datum', 'Verkäufe', 'Wechselgeld', 'Bar', 'Karte', 'Summe', 'Bargeld Ende']], body: Object.entries(days).map(([d, v]) => [d, String(v[2]), e2(flOf(d)), e2(v[0] - v[1]), e2(v[1]), e2(v[0]), e2(flOf(d) + v[0] - v[1])]), styles: { fontSize: 9 }, headStyles: { fillColor: [40, 40, 48] }, columnStyles: { 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right', fontStyle: 'bold' }, 6: { halign: 'right' } } });
+  doc.autoTable({ startY: doc.lastAutoTable.finalY + 13, head: [['Datum', 'Verkäufe', 'Wechselgeld', 'Bar', 'Karte', 'Summe', 'Bargeld Ende']], body: Object.entries(days).map(([d, v]) => [d, String(v[2]), e2(flOf(d)), e2(v[0] - v[1]), e2(v[1]), e2(v[0]), e2(flOf(d) + v[0] - v[1] + mvOf(d))]), styles: { fontSize: 9 }, headStyles: { fillColor: [40, 40, 48] }, columnStyles: { 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right', fontStyle: 'bold' }, 6: { halign: 'right' } } });
+  if (MVS.length) { doc.setFontSize(13); doc.text('Ein- und Auszahlungen', 14, doc.lastAutoTable.finalY + 10);
+    doc.autoTable({ startY: doc.lastAutoTable.finalY + 13, head: [['Beleg', 'Datum', 'Uhrzeit', 'Art', 'Grund', 'Betrag']], body: MVS.map((m) => ['#' + m.no, new Date(m.at).toLocaleDateString('de-DE'), new Date(m.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }), m.kind === 'einlage' ? 'Einlage' : 'Entnahme', m.reason, (m.kind === 'einlage' ? '+' : '-') + e2(m.amount)]), styles: { fontSize: 8.5 }, headStyles: { fillColor: [40, 40, 48] }, columnStyles: { 5: { halign: 'right' } } }); }
   // Einzelaufzeichnungen
   doc.setFontSize(13); doc.text('Einzelaufzeichnungen', 14, doc.lastAutoTable.finalY + 10);
   doc.autoTable({ startY: doc.lastAutoTable.finalY + 13, head: [['Beleg', 'Datum', 'Uhrzeit', 'Artikel', 'Zahlart', 'Betrag']], body: S.map((s2) => ['#' + (s2.no || '–'), new Date(s2.at).toLocaleDateString('de-DE'), new Date(s2.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }), s2.storno ? 'Storno von Beleg #' + s2.ref : s2.items.map((i) => i.qty + ' x ' + i.name + ' à ' + e2(i.price)).join('\n'), payLabel(s2), e2(s2.total)]), styles: { fontSize: 8, cellPadding: 1.6 }, headStyles: { fillColor: [40, 40, 48] }, columnStyles: { 3: { cellWidth: 78 }, 5: { halign: 'right' } } });
@@ -3835,7 +3860,7 @@ const floatToday = () => floats()[dayKey()];
 function cashInDrawer() {
   const f = floatToday(); if (!f) return null;
   const S = kSales().filter((s2) => dayKey(new Date(s2.at)) === dayKey() && s2.pay !== 'karte');
-  return f.amount + S.reduce((a, s2) => a + s2.total, 0);
+  return f.amount + S.reduce((a, s2) => a + s2.total, 0) + (store.get('kMoves', []) || []).filter((m) => dayKey(new Date(m.at)) === dayKey()).reduce((a, m) => a + (m.kind === 'einlage' ? m.amount : -m.amount), 0);
 }
 let fCounts = {};
 function openFloat(edit) {
@@ -3866,6 +3891,46 @@ $('kDrawer').onclick = () => openFloat(true);
 // beim Öffnen der Kasse: heute schon gezählt?
 const _showK = show;
 show = function (v) { _showK(v); if (v === 'kasse' && !floatToday()) setTimeout(() => openFloat(false), 250); };
+
+/* =========================================================
+   EIN- UND AUSZAHLUNGEN (Geld rausnehmen / reinlegen)
+   ========================================================= */
+const kMoves = () => store.get('kMoves', []) || [];
+const movesOn = (d) => kMoves().filter((m) => dayKey(new Date(m.at)) === dayKey(d));
+const moveDelta = (m) => (m.kind === 'einlage' ? m.amount : -m.amount);
+const MV = { kind: 'entnahme', amt: '', reason: '' };
+const MV_REASONS = { entnahme: ['Privatentnahme', 'Einkauf Material', 'Einkauf Essen/Trinken', 'Standgebühr', 'Zur Bank gebracht'], einlage: ['Wechselgeld nachgelegt', 'Privateinlage', 'Sonstiges'] };
+function openMove() { MV.kind = 'entnahme'; MV.amt = ''; MV.reason = ''; $('kMove').classList.remove('hidden'); $('mvReason').value = ''; renderMove(); }
+function renderMove() {
+  document.querySelectorAll('#mvKind button').forEach((b) => b.classList.toggle('on', b.dataset.k === MV.kind));
+  $('mvAmt').textContent = (MV.amt || '0') .replace('.', ',') + ' €';
+  $('mvChips').innerHTML = MV_REASONS[MV.kind].map((r) => '<button class="' + (MV.reason === r ? 'on' : '') + '">' + r + '</button>').join('');
+  const cd = cashInDrawer(), a = parseEur(MV.amt || '0');
+  $('mvInfo').textContent = cd == null ? '' : 'In der Kasse: ' + keur(cd) + '  →  danach: ' + keur(cd + (MV.kind === 'einlage' ? a : -a));
+  $('mvOk').disabled = !a || !(MV.reason || $('mvReason').value.trim());
+  $('mvOk').textContent = MV.kind === 'einlage' ? 'Geld reinlegen' : 'Geld rausnehmen';
+}
+$('mvKind').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; MV.kind = b.dataset.k; MV.reason = ''; renderMove(); });
+$('mvChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; MV.reason = b.textContent; $('mvReason').value = ''; renderMove(); });
+$('mvReason').addEventListener('input', () => { if ($('mvReason').value.trim()) MV.reason = ''; renderMove(); });
+$('mvPad').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; let g = MV.amt;
+  if (k === 'C') g = ''; else if (k === '⌫') g = g.slice(0, -1); else if (k === ',') { if (!g.includes(',')) g = (g || '0') + ','; } else { if (g.includes(',') && g.split(',')[1].length >= 2) return; if (g === '0') g = ''; if (g.replace(',', '').length < 7) g += k; }
+  MV.amt = g; try { sndTap(); } catch (x) {} renderMove();
+});
+$('mvCancel').onclick = () => $('kMove').classList.add('hidden');
+$('mvOk').onclick = () => {
+  const a = parseEur(MV.amt || '0'), reason = $('mvReason').value.trim() || MV.reason; if (!a || !reason) return;
+  const m = { at: Date.now(), kind: MV.kind, amount: a, reason, no: store.get('kNo', 0) + 1 }; store.set('kNo', m.no);
+  const all = kMoves(); all.push(m); store.set('kMoves', all);
+  $('kMove').classList.add('hidden'); kRender(); try { renderHome(); } catch (e) {}
+  say((m.kind === 'einlage' ? 'Reingelegt: ' : 'Rausgenommen: ') + keur(a) + ' · ' + reason);
+  try { reportStatus((m.kind === 'einlage' ? 'Einlage ' : 'Entnahme ') + keur(a) + ' – ' + reason); } catch (e) {}
+};
+$('kMoveBtn').onclick = openMove;
+
+/* Die Bühne darf nie verrutschen (Browser scrollt sonst Felder ins Bild) */
+$('stage').addEventListener('scroll', () => { const st = $('stage'); if (st.scrollLeft || st.scrollTop) { st.scrollLeft = 0; st.scrollTop = 0; } });
 </script>
 </body>
 </html>
