@@ -358,6 +358,16 @@ else show('vPair');
     F.forEach((f) => { f.y += f.v * dt; f.p += dt; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); } cx.beginPath(); cx.arc((f.x + Math.sin(f.p) * .012) * c.width, f.y * c.height, f.r * devicePixelRatio, 0, 6.29); cx.fill(); }); };
   requestAnimationFrame(loop);
 })();
+
+/* Weihnachtszeit: Countdown unter dem Status */
+(() => {
+  const d = new Date(); if (!((d.getMonth() === 10 && d.getDate() >= 24) || d.getMonth() === 11)) return;
+  const t = new Date(d.getFullYear(), 11, 24), a = new Date(d.getFullYear(), d.getMonth(), d.getDate()), n = Math.round((t - a) / 86400000);
+  const el = document.getElementById('tabTxt'); if (!el) return;
+  const x = document.createElement('span'); x.className = 'muted'; x.style.cssText = 'font-size:13px;color:#FFC56B';
+  x.textContent = n > 0 ? '🎄 Noch ' + n + (n === 1 ? ' Tag' : ' Tage') + ' bis Heiligabend' : n === 0 ? '🎄 Frohe Weihnachten!' : '';
+  el.after(x);
+})();
 </script>
 </body>
 </html>

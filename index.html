@@ -54,7 +54,7 @@ html.lite #xLights .xb .bulb{filter:none}html.lite #xLights{animation:none}
 #xCandles i{position:relative;width:8px;height:20px;border-radius:2px 2px 1px 1px;display:block;background:linear-gradient(90deg,#B71E2A,#E0414C 45%,#8E1520);box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
 #xCandles i::before{content:'';position:absolute;left:1px;top:2px;width:2px;height:6px;border-radius:2px;background:rgba(255,255,255,.35)}
 #xCandles i::after{content:'';position:absolute;left:50%;top:-4px;width:1.2px;height:4px;margin-left:-.6px;background:#222}
-#xCandles i:nth-child(2){height:23px}#xCandles i:nth-child(3){height:17px}#xCandles i:nth-child(4){height:21px}
+#xCandles i u{position:absolute;left:5px;top:0;width:2.5px;height:6px;border-radius:0 0 2px 2px;background:#E8545E;box-shadow:-4px 1px 0 -0.5px #D94650}
 #xCandles i b{position:absolute;left:50%;top:-14px;width:7px;height:12px;margin-left:-3.5px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 78%,#9ED8FF 0 14%,#FFF8D6 22%,#FFC048 55%,rgba(255,120,30,.0) 75%);opacity:0;transform-origin:50% 100%}
 #xCandles i.on{background:linear-gradient(90deg,#B71E2A,#F0545E 45%,#8E1520);box-shadow:inset 0 2px 0 rgba(255,220,180,.5),0 -6px 14px rgba(255,170,60,.25)}
 #xCandles i.on b{opacity:1;animation:xFl 1.7s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px rgba(255,190,80,.9)) drop-shadow(0 0 12px rgba(255,150,40,.6))}
@@ -1256,7 +1256,7 @@ function luigiContext() {
     'Stoppuhr: ' + (swStart ? 'läuft' : 'steht') + ' (' + $('swTime').textContent + ')',
     'Radio: ' + (playing ? 'läuft, ' + STATIONS[station].name : 'aus') + '. Sender: ' + STATIONS.map((x) => x.name).join(', '),
     'Wetter: ' + (weather ? weather.temp + ' Grad, ' + weather.desc : 'unbekannt'),
-    'Weihnachten: ' + (window.XMAS_ON ? 'Weihnachtszeit, noch ' + daysToXmas(new Date()) + ' Tage bis Heiligabend, ' + adventSunday() + '. Advent. Du trägst eine Weihnachtsmütze.' : 'nein') + ' Befehle: "adventskalender" öffnet das Türchen, "schlitten" lässt den Schlitten fliegen, "schneesturm", "schneemann" baut einen Schneemann.',
+    'Weihnachten: ' + (window.XMAS_ON ? 'Weihnachtszeit, noch ' + daysToXmas(new Date()) + ' Tage bis Heiligabend, ' + adventSunday() + '. Advent. Du trägst eine Weihnachtsmütze.' : 'nein') + ' Befehle: "adventskalender" öffnet das Türchen, "schlitten" lässt den Schlitten fliegen, "schneesturm", "schneemann" baut einen Schneemann, "schneeballschlacht".',
     'Material auf der Liste: ' + (mats.slice(0, 25).map((m) => m.qty + '× ' + m.name).join(', ') || 'nichts'),
   ].join('\n');
 }
@@ -1272,6 +1272,7 @@ function luigiExec(cmd) {
     if (lc === 'schlitten') { FX.schlitten(); return; }
     if (lc === 'schneesturm') { FX.schneesturm(); return; }
     if (lc === 'schneemann') { buildSnowman(); return; }
+    if (lc === 'schneeballschlacht') { FX.schneeballschlacht(); return; }
     if (lc === 'stoppuhr start') { luigiDo('stoppuhr'); return; }
     luigiDo(lc);
   } catch (e) {}
@@ -1944,7 +1945,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.8.1';
+const APP_VERSION = '2.8.2';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -2620,6 +2621,8 @@ function buildLights() {
   let wire1 = 'M-20 3', wire2 = 'M-20 4.5';
   const pts = [];
   for (let i = 0; i <= n; i++) { const x = i * sp - 20, sag = 14 + (i % 3) * 3; wire1 += ' Q ' + (x + sp / 2) + ' ' + (3 + sag) + ' ' + (x + sp) + ' 3'; wire2 += ' Q ' + (x + sp / 2) + ' ' + (5 + sag) + ' ' + (x + sp) + ' 4.5'; pts.push([x + sp / 2, 3 + sag * .5 + 1]); }
+  let lumps = '';
+  pts.forEach(([x], i) => { const sag = 14 + (i % 3) * 3; for (const t of [.22 + Math.random() * .08, .7 + Math.random() * .1]) { const lx = i * sp - 20 + t * sp, wy = 3 + 2 * t * (1 - t) * sag, w2 = 2.5 + Math.random() * 3.5; lumps += '<ellipse cx="' + lx.toFixed(1) + '" cy="' + (wy - 1.4).toFixed(1) + '" rx="' + w2.toFixed(1) + '" ry="' + (1.1 + Math.random() * .8).toFixed(1) + '" fill="rgba(245,249,255,.9)"/>'; } });
   let bulbs = '';
   pts.forEach(([x, y], i) => {
     if (x < 0 || x > 1280) return;
@@ -2630,7 +2633,7 @@ function buildLights() {
       + '<ellipse cx="' + (x - 1.6) + '" cy="' + (y + 11) + '" rx="1" ry="3" fill="rgba(255,255,255,.75)"/></g>';
   });
   xLights.innerHTML = '<div class="xGlow"></div><svg width="1280" height="44" viewBox="0 0 1280 44">' + defs
-    + '<path d="' + wire1 + '" fill="none" stroke="#141814" stroke-width="1.5"/><path d="' + wire2 + '" fill="none" stroke="#252b25" stroke-width="1.1"/>' + bulbs + '</svg>';
+    + '<path d="' + wire1 + '" fill="none" stroke="#141814" stroke-width="1.5"/><path d="' + wire2 + '" fill="none" stroke="#252b25" stroke-width="1.1"/>' + lumps + bulbs + '</svg>';
   // Lichtschein der Birnen auf dem Hintergrund
   xLights.querySelector('.xGlow').innerHTML = pts.filter(([x]) => x > 0 && x < 1280).map(([x, y], i) => '<i style="left:' + (x - 30) + 'px;top:' + (y - 12) + 'px;background:radial-gradient(closest-side,' + cols[i % cols.length][0] + '55,transparent)"></i>').join('');
 }
@@ -2698,7 +2701,14 @@ const hmTitle = [...document.querySelectorAll('span')].find((s2) => s2.textConte
 if (hmTitle) { hmTitle.style.display = 'inline-flex'; hmTitle.style.alignItems = 'center'; hmTitle.style.gap = '14px'; hmTitle.appendChild(xCandles); }
 function paintCandles() {
   const lit = adventSunday();
-  xCandles.innerHTML = [0, 1, 2, 3].map((i) => '<i class="' + (i < lit ? 'on' : '') + '"><b></b></i>').join('');
+  // Kerzen brennen über die Adventszeit realistisch herunter
+  const d0 = new Date(), y0 = d0.getFullYear(), fourth = new Date(y0, 11, 24); fourth.setDate(24 - fourth.getDay());
+  const base = [22, 24, 21, 23];
+  xCandles.innerHTML = [0, 1, 2, 3].map((i) => {
+    let h = base[i];
+    if (i < lit) { const since = new Date(fourth); since.setDate(fourth.getDate() - 7 * (3 - i)); const days = Math.max(0, (d0 - since) / 86400000); h = Math.max(9, base[i] - days * .55); }
+    return '<i class="' + (i < lit ? 'on' : '') + '" style="height:' + h.toFixed(1) + 'px">' + (i < lit && h < base[i] - 2 ? '<u></u>' : '') + '<b></b></i>';
+  }).join('');
   xCandles.title = lit ? lit + '. Advent' : 'Advent';
 }
 
@@ -2912,6 +2922,9 @@ function snowFrame(now) {
     if (f.o <= .02) { XS.mid[i] = mkFlake(1); return; }
     cx.globalAlpha = f.o; cx.drawImage(F.c, x - F.s / 2, f.y - F.s / 2);
   });
+  // Atemwölkchen
+  for (let i = XS.breath.length - 1; i >= 0; i--) { const b2 = XS.breath[i]; b2.x += (b2.vx + XS.wind * .3) * dt; b2.y += b2.vy * dt; b2.r += dt * 7; b2.o -= dt * .35; if (b2.o <= 0) { XS.breath.splice(i, 1); continue; } cx.globalAlpha = b2.o; cx.fillStyle = '#EEF4FF'; cx.beginPath(); cx.arc(b2.x, b2.y, b2.r, 0, 6.29); cx.fill(); }
+  cx.globalAlpha = 1;
   // Kristalle
   for (let i = XS.crystals.length - 1; i >= 0; i--) { const c = XS.crystals[i]; c.y += c.v * dt; c.x += XS.wind * .9 * dt + Math.sin(c.ph += dt) * .3; c.r += c.vr * dt; if (c.y > 840) { XS.crystals.splice(i, 1); continue; } cx.save(); cx.globalAlpha = .85; cx.translate(c.x, c.y); cx.rotate(c.r); cx.drawImage(CRYSTAL, -c.s / 2, -c.s / 2, c.s, c.s); cx.restore(); }
   // Lichterkette schwingt im Wind
@@ -2972,6 +2985,7 @@ function drawFrost() {
   corner(0, 800, 1, -1); corner(1280, 800, -1, -1); corner(0, 0, 1, 1); corner(1280, 0, -1, 1);
 }
 drawFrost();
+setInterval(() => { const t2 = weather ? weather.temp : 2; xFrost.style.opacity = t2 <= -3 ? 1 : t2 <= 0 ? .85 : t2 <= 5 ? .6 : .4; }, 30000);
 
 /* Schnee bleibt auch nach Neustart/Update liegen */
 function snowKey(L2) { return Math.round(L2.x) + '_' + Math.round(L2.y) + '_' + Math.round(L2.w); }
@@ -3037,7 +3051,15 @@ SpriteView.prototype.frame = function (now) {
     else { const fr = SPR.meta.anim[this.anim] || SPR.meta.anim.idle; const parts = this.last.split(','); rec = fr.find((r) => r[0] === +parts[0] && r[1] === +parts[1]) || fr[0]; }
     drawHat(this, rec);
   }
+  try { if (this === bigSprite && SPR.ready) { const fr = (this.pose && SPR.meta.pose[this.pose]) || (SPR.meta.anim[this.anim] || SPR.meta.anim.idle)[0]; const k = this.scale; this.headX = -57 + (this.ax) / 2; this.headY = -87 + (this.ay - fr[5] * k + fr[3] * k * .3) / 2; } } catch (e) {}
 };
+/* Luigi friert: kleine Atemwölkchen in der Kälte */
+XS.breath = [];
+setInterval(() => {
+  if (!window.XMAS_ON || lbtn.dataset.shape !== 'walker' || lbtn.style.opacity === '0' || bigSprite.headX == null) return;
+  if (['sleep', 'portal'].includes(bigSprite.anim) && !bigSprite.pose) return;
+  for (let i = 0; i < 3; i++) setTimeout(() => XS.breath.push({ x: B.x + bigSprite.headX + 7, y: B.y + bigSprite.headY + 4, r: 2, o: .45, vx: 10 + Math.random() * 8, vy: -6 - Math.random() * 4 }), i * 90);
+}, 2800);
 
 /* ---------- Adventskalender: jeden Tag ein Türchen (1.–24. Dezember) ---------- */
 const ADVENT = [
@@ -3137,6 +3159,17 @@ FX.geschenke = () => {
 };
 FX.schneesturm = () => { snowBurst(220); XS.storm = 90; const st = $('stage'); st.classList.add('xWind'); setTimeout(() => st.classList.remove('xWind'), 6000); };
 FX.schneemann = () => buildSnowman();
+function throwSnowball(sx, sy, L2, tx) {
+  const ty = edgeY(L2, tx) - 4, t0 = performance.now(), dur = 650 + Math.random() * 300, arc = 80 + Math.random() * 120;
+  const ball = document.createElement('i'); ball.className = 'xBall'; $('stage').appendChild(ball);
+  const step = (now) => { const k = Math.min(1, (now - t0) / dur); const x = sx + (tx - sx) * k, y = sy + (ty - sy) * k - Math.sin(k * Math.PI) * arc; ball.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (1.4 - k * .4) + ')'; if (k < 1) requestAnimationFrame(step); else hit(); };
+  const hit = () => { ball.remove(); for (let i = 0; i < L2.n; i++) { const px = L2.x + (i + .5) * L2.bw, d = Math.abs(px - tx); if (d < 38) { const take = L2.h[i] * (1 - d / 38) * .8; L2.h[i] -= take; if (take > .4 && XS.clumps.length < 200) XS.clumps.push({ x: px, y: edgeY(L2, px) - L2.h[i], vx: (px - tx) * 3, vy: -70 - Math.random() * 70, r: .8 + Math.min(2.4, take * .4), o: 1 }); } } for (let j = 0; j < 10; j++) XS.clumps.push({ x: tx, y: ty, vx: (Math.random() - .5) * 160, vy: -40 - Math.random() * 120, r: .8 + Math.random() * 1.6, o: 1 }); try { tone([[200 + Math.random() * 60, 0, .07]], 'triangle', 0.07); } catch (e) {} };
+  requestAnimationFrame(step);
+}
+FX.schneeballschlacht = () => {
+  if (!XS.ledges.length) snowLedges();
+  for (let i = 0; i < 14; i++) setTimeout(() => { const L2 = XS.ledges[Math.floor(Math.random() * XS.ledges.length)]; if (!L2) return; throwSnowball(Math.random() < .5 ? -20 : 1300, 600 + Math.random() * 220, L2, L2.x + L2.w * (.15 + Math.random() * .7)); }, i * 230);
+};
 FX.advent = () => showAdvent(new Date().getMonth() === 11 ? Math.min(24, new Date().getDate()) : 1, true);
 FX.weihnachtsgruss = () => { popup('Frohe Weihnachten!', 'Schöne Feiertage im Bastelraum – von Odin und Luigi.', 12); setTimeout(() => FX.schlitten(), 600); setTimeout(() => snowBurst(160), 300); };
 

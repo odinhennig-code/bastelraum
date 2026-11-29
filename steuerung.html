@@ -240,7 +240,7 @@ chips($('xmasMode'), [['Automatisch', 'auto'], ['Immer an', 'on'], ['Aus', 'off'
 let slv = store.get('slv', 'auto'), lwm = store.get('lwm', false);
 chips($('snowLv'), [['Nach Wetter', 'auto'], ['Wenig', 'wenig'], ['Normal', 'normal'], ['Viel', 'viel'], ['Sturm', 'sturm']], () => slv, (v) => { slv = v; store.set('slv', v); send({ cmd: 'snow', level: v }, 'Schnee: ' + v); });
 chips($('lightsMode'), [['Bunt', false], ['Warmweiß', true]], () => lwm, (v) => { lwm = v; store.set('lwm', v); send({ cmd: 'lights', warm: v }, 'Lichterkette: ' + (v ? 'warmweiß' : 'bunt')); });
-[['schlitten', 'Schlitten'], ['schneesturm', 'Schneesturm'], ['geschenke', 'Geschenkregen'], ['advent', 'Adventstürchen'], ['weihnachtsgruss', 'Weihnachtsgruß'], ['schneemann', 'Schneemann']].forEach(([n, l]) => {
+[['schlitten', 'Schlitten'], ['schneesturm', 'Schneesturm'], ['geschenke', 'Geschenkregen'], ['advent', 'Adventstürchen'], ['weihnachtsgruss', 'Weihnachtsgruß'], ['schneemann', 'Schneemann'], ['schneeballschlacht', 'Schneeballschlacht']].forEach(([n, l]) => {
   const b = document.createElement('button'); b.className = 'tile'; b.textContent = l; b.onclick = () => send({ cmd: 'anim', name: n }, 'Weihnachten: ' + l); $('xAnims').appendChild(b);
 });
 { const b = document.createElement('button'); b.className = 'tile'; b.textContent = 'Schnee abschütteln'; b.onclick = () => send({ cmd: 'shake' }, 'Schnee abschütteln'); $('xAnims').appendChild(b); }
