@@ -2126,6 +2126,8 @@ renderMsg(); renderRadio(); renderMats(); show('home');
     ] },
     { k: 'DSP', n: 'Anzeige', c: '', items: [
       ['Weihnachtsmodus', () => 'Schnee, Lichter, Advent · ' + ({ auto: 'automatisch', on: 'immer an', off: 'aus' }[store.get('xmas', 'auto')]) + (window.XMAS_ON ? ' (aktiv)' : ''), () => { const order = ['auto', 'on', 'off'], cur = store.get('xmas', 'auto'); store.set('xmas', order[(order.indexOf(cur) + 1) % 3]); applyXmas(); setTimeout(render, 50); return fakeRun(['Weihnachtsmodus: ' + store.get('xmas', 'auto')]); }],
+      ['Schneemenge', () => ({ auto: 'automatisch (nach echtem Wetter)', wenig: 'wenig', normal: 'normal', viel: 'viel' })[store.get('snowLevel', 'auto')], () => { const o = ['auto', 'wenig', 'normal', 'viel'], c = store.get('snowLevel', 'auto'); store.set('snowLevel', o[(o.indexOf(c) + 1) % 4]); setTimeout(render, 50); return fakeRun(['Schneemenge: ' + store.get('snowLevel', 'auto')]); }],
+      ['Lichterkette', () => store.get('lightsWarm', false) ? 'warmweiß' : 'bunt', () => { store.set('lightsWarm', !store.get('lightsWarm', false)); buildLights(); setTimeout(render, 50); return fakeRun(['Lichterkette: ' + (store.get('lightsWarm', false) ? 'warmweiß' : 'bunt')]); }],
       ['Adventstürchen öffnen', 'Heutiges Türchen anzeigen', () => { closeAdmin(); setTimeout(() => FX.advent(), 350); return ''; }],
       ['Weihnachtsmütze für Luigi', () => store.get('xmasHat', true) ? 'an' : 'aus', () => { store.set('xmasHat', !store.get('xmasHat', true)); try { bigSprite.last = ''; miniSprite.last = ''; } catch (e) {} setTimeout(render, 50); return fakeRun(['Mütze ' + (store.get('xmasHat', true) ? 'auf' : 'ab')]); }],
       ['Jingle Bells als Wecker', () => store.get('xmasJingle', true) ? 'an' : 'aus', () => { store.set('xmasJingle', !store.get('xmasJingle', true)); setTimeout(render, 50); try { sndAlarm(); } catch (e) {} return fakeRun(['Wecker: ' + (store.get('xmasJingle', true) ? 'Jingle Bells' : 'normal')]); }],
@@ -2495,6 +2497,9 @@ function remoteCmd(c) {
     case 'reload': reportStatus('Lädt neu …'); setTimeout(() => location.reload(), 800); return;
     case 'update': try { checkUpdate(); } catch (e) {} info = 'Suche nach Updates'; break;
     case 'schedules': store.set('schedules', Array.isArray(c.list) ? c.list.slice(0, 12) : []); store.set('schedSkip', ''); scheduleTick(); info = 'Zeitpläne gespeichert (' + (store.get('schedules', []).length) + ')'; break;
+    case 'snow': store.set('snowLevel', c.level || 'auto'); if (c.level === 'sturm') { FX.schneesturm(); store.set('snowLevel', 'viel'); } info = 'Schnee: ' + (c.level || 'auto'); break;
+    case 'lights': store.set('lightsWarm', !!c.warm); buildLights(); info = 'Lichterkette: ' + (c.warm ? 'warmweiß' : 'bunt'); break;
+    case 'shake': XS.ledges.forEach((L2) => { for (let i = 0; i < L2.n; i++) { const take = L2.h[i] * .85; L2.h[i] -= take; if (take > 1 && Math.random() < .3) { const px = L2.x + (i + .5) * L2.bw; XS.clumps.push({ x: px, y: edgeY(L2, px) - L2.h[i], vx: (Math.random() - .5) * 40, vy: -30 - Math.random() * 50, r: .8 + Math.min(2.6, take * .3), o: 1 }); } } }); info = 'Schnee abgeschüttelt'; break;
     case 'xmas': store.set('xmas', c.mode || 'auto'); applyXmas(); info = 'Weihnachtsmodus: ' + (c.mode || 'auto'); break;
     case 'appUpdate': appUpdate(!!c.force).then((m) => reportStatus(m)); return;
     default: info = 'Unbekannter Befehl';
@@ -2580,8 +2585,8 @@ function xmasLine(d) {
 
 /* ---------- Lichterkette (realistisch: Glasbirnen, Fassungen, verdrillter Draht) ---------- */
 const xLights = document.createElement('div'); xLights.id = 'xLights';
-(() => {
-  const cols = [['#FF4A4A', '#FFC2C2'], ['#FFC23C', '#FFF1C4'], ['#3DDC7A', '#C9FFDD'], ['#3FA8FF', '#CDE9FF'], ['#FF7AD9', '#FFD6F4']];
+function buildLights() {
+  const cols = store.get('lightsWarm', false) ? [['#FFB648', '#FFF3D6'], ['#FFC25E', '#FFF6E0'], ['#FFAA3A', '#FFEFCB']] : [['#FF4A4A', '#FFC2C2'], ['#FFC23C', '#FFF1C4'], ['#3DDC7A', '#C9FFDD'], ['#3FA8FF', '#CDE9FF'], ['#FF7AD9', '#FFD6F4']];
   const n = 24, sp = 1280 / n;
   let defs = '<defs>' + cols.map((c, i) => '<radialGradient id="xbg' + i + '" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="' + c[1] + '"/><stop offset=".45" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[0] + '" stop-opacity=".75"/></radialGradient>').join('')
     + '<linearGradient id="xsock" x1="0" x2="1"><stop offset="0" stop-color="#1b1f1b"/><stop offset=".5" stop-color="#4a524a"/><stop offset="1" stop-color="#151815"/></linearGradient></defs>';
@@ -2601,7 +2606,8 @@ const xLights = document.createElement('div'); xLights.id = 'xLights';
     + '<path d="' + wire1 + '" fill="none" stroke="#141814" stroke-width="1.5"/><path d="' + wire2 + '" fill="none" stroke="#252b25" stroke-width="1.1"/>' + bulbs + '</svg>';
   // Lichtschein der Birnen auf dem Hintergrund
   xLights.querySelector('.xGlow').innerHTML = pts.filter(([x]) => x > 0 && x < 1280).map(([x, y], i) => '<i style="left:' + (x - 30) + 'px;top:' + (y - 12) + 'px;background:radial-gradient(closest-side,' + cols[i % cols.length][0] + '55,transparent)"></i>').join('');
-})();
+}
+buildLights();
 $('stage').appendChild(xLights);
 
 /* ---------- Winterlandschaft im Bildschirmschoner ---------- */
@@ -2729,7 +2735,7 @@ function snowLedges() {
     const ck = Math.round(x) + '_' + Math.round(y) + '_' + Math.round(w);
     const prev = XS.cache[ck] || old.find((o) => Math.abs(o.x - x) < 3 && Math.abs(o.y - y) < 3 && Math.abs(o.w - w) < 3);
     if (prev) { prev.hgt = hgt; XS.cache[ck] = prev; XS.ledges.push(prev); return; }
-    const n = Math.max(8, Math.round(w / 3)), L2 = { x, y, w, hgt, rad, n, bw: w / n, h: new Float32Array(n), cap: new Float32Array(n), glints: [], icicles: [] };
+    const n = Math.max(8, Math.round(w / 3)), L2 = { id: el.id || '', x, y, w, hgt, rad, n, bw: w / n, h: new Float32Array(n), cap: new Float32Array(n), glints: [], icicles: [] };
     const s1 = Math.random() * 9, s2 = Math.random() * 9;
     for (let i = 0; i < n; i++) {
       const px = x + (i + .5) * L2.bw; L2.cap[i] = capAt(L2, px);
@@ -2748,6 +2754,8 @@ function snowLedges() {
   });
 }
 function settle(L2, dt) {
+  L2.warm = L2.id === 'timerCard' && timers.some((t) => t.pausedLeft == null && t.endAt > Date.now());
+  if (L2.warm) L2.icicles.forEach((ic) => { ic.drip = Math.min(ic.drip, 1.2 + Math.random()); });
   const h = L2.h, cap = L2.cap, n = L2.n;
   for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n - 1; i++) {   // Schüttwinkel
     const d = h[i] - h[i + 1], lim = .9;
@@ -2758,7 +2766,7 @@ function settle(L2, dt) {
       const ex = h[i] - cap[i]; h[i] = cap[i];
       if (ex > .25 && XS.clumps.length < 40 && Math.random() < .5) { const px = L2.x + (i + .5) * L2.bw; const left = px < L2.x + L2.w / 2; XS.clumps.push({ x: px + (left ? -2 : 2), y: edgeY(L2, px), vx: (left ? -1 : 1) * (8 + Math.random() * 14), vy: 10, r: .8 + Math.min(2.2, ex), o: 1 }); }
     }
-    h[i] = Math.max(0, h[i] - dt * .0025);   // ganz langsam tauen
+    h[i] = Math.max(0, h[i] - dt * (L2.warm ? .22 : .0025));   // tauen (laufender Timer wärmt sein Widget)
   }
 }
 function drawCap(cx, L2, t) {
@@ -2823,7 +2831,8 @@ function snowFrame(now) {
   XS.wind = 10 * Math.sin(t * .11) + 6 * Math.sin(t * .37 + 1) + XS.gust + (XS.storm || 0);
   if (XS.storm) XS.storm = Math.max(0, XS.storm - dt * 8);
   const night = view && view.startsWith('night');
-  const want = LITE_SNOW ? [40, 35, 4] : [110, 70, 9];
+  const lv = ({ wenig: .45, normal: 1, viel: 1.8 })[store.get('snowLevel', 'auto')] || (weather && /schnee/i.test(weather.desc) ? 1.6 : weather && weather.temp > 8 ? .7 : 1);
+  const want = (LITE_SNOW ? [40, 35, 4] : [110, 70, 9]).map((v) => Math.round(v * lv));
   if (XS.extra) want[1] += XS.extra;
   [XS.back, XS.mid, XS.front].forEach((arr, li) => { while (arr.length < want[li]) arr.push(mkFlake(li, !XS.started)); if (arr.length > want[li] + 40) arr.length = want[li] + 40; });
   XS.started = true;
@@ -2839,6 +2848,7 @@ function snowFrame(now) {
     // Schneewehe am unteren Rand
     const gd = XS.ground; for (let i = 0; i < gd.length; i++) gd[i] = Math.max(0, gd[i] - dt * .002);
     for (let p = 0; p < 2; p++) for (let i = 0; i < gd.length - 1; i++) { const d = gd[i] - gd[i + 1]; if (Math.abs(d) > .6) { const m = (Math.abs(d) - .6) * .3 * Math.sign(d); gd[i] -= m; gd[i + 1] += m; } }
+    try { if (lbtn.dataset.shape === 'walker' && B.y > 560) { const gx = Math.floor((B.x + 18) / 4); for (let q = -2; q <= 2; q++) { const gi2 = gx + q; if (gi2 >= 0 && gi2 < gd.length) gd[gi2] = Math.max(gd[gi2] * .985, 0); } } } catch (e) {}
     const gg = cx.createLinearGradient(0, 776, 0, 800); gg.addColorStop(0, 'rgba(255,255,255,.95)'); gg.addColorStop(1, 'rgba(205,220,238,.9)');
     cx.fillStyle = gg; cx.beginPath(); cx.moveTo(0, 801);
     for (let i = 0; i < gd.length; i++) cx.lineTo(i * 4, 800 - gd[i]);

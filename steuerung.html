@@ -125,6 +125,10 @@ textarea.field{resize:vertical;min-height:70px}
         <h2>Weihnachten</h2>
         <div class="hint">Schnee auf den Widgets, Lichterkette, Adventskranz, Adventskalender.</div>
         <div class="chips" id="xmasMode"></div>
+        <div class="lbl">Schneemenge</div>
+        <div class="chips" id="snowLv"></div>
+        <div class="lbl">Lichterkette</div>
+        <div class="chips" id="lightsMode"></div>
         <div class="tiles" id="xAnims" style="margin-top:14px"></div>
       </div>
       <div class="card">
@@ -233,9 +237,13 @@ $('sayBtn').onclick = () => { const t = [$('mTitle').value.trim(), $('mText').va
 /* ---------- Weihnachten ---------- */
 let xm = store.get('xm', 'auto');
 chips($('xmasMode'), [['Automatisch', 'auto'], ['Immer an', 'on'], ['Aus', 'off']], () => xm, (v) => { xm = v; store.set('xm', v); send({ cmd: 'xmas', mode: v }, 'Weihnachtsmodus: ' + v); });
+let slv = store.get('slv', 'auto'), lwm = store.get('lwm', false);
+chips($('snowLv'), [['Nach Wetter', 'auto'], ['Wenig', 'wenig'], ['Normal', 'normal'], ['Viel', 'viel'], ['Sturm', 'sturm']], () => slv, (v) => { slv = v; store.set('slv', v); send({ cmd: 'snow', level: v }, 'Schnee: ' + v); });
+chips($('lightsMode'), [['Bunt', false], ['Warmweiß', true]], () => lwm, (v) => { lwm = v; store.set('lwm', v); send({ cmd: 'lights', warm: v }, 'Lichterkette: ' + (v ? 'warmweiß' : 'bunt')); });
 [['schlitten', 'Schlitten'], ['schneesturm', 'Schneesturm'], ['geschenke', 'Geschenkregen'], ['advent', 'Adventstürchen'], ['weihnachtsgruss', 'Weihnachtsgruß']].forEach(([n, l]) => {
   const b = document.createElement('button'); b.className = 'tile'; b.textContent = l; b.onclick = () => send({ cmd: 'anim', name: n }, 'Weihnachten: ' + l); $('xAnims').appendChild(b);
 });
+{ const b = document.createElement('button'); b.className = 'tile'; b.textContent = 'Schnee abschütteln'; b.onclick = () => send({ cmd: 'shake' }, 'Schnee abschütteln'); $('xAnims').appendChild(b); }
 
 /* ---------- Tablet ---------- */
 [
