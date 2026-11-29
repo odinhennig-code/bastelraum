@@ -1902,6 +1902,10 @@ function luigiDo(raw) {
   // Uhrzeit, Datum, Wetter
   if (has('wie spät', 'uhrzeit', 'wie viel uhr')) { const d = new Date(); return 'Es ist ' + d.getHours() + ':' + p2(d.getMinutes()) + ' Uhr.'; }
   if (has('welcher tag', 'datum', 'heute ist')) return 'Heute ist ' + new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + '.';
+  if (has('weihnachtsmusik', 'weihnachtslieder', 'weihnachtsradio', 'weihnachtssong', 'weihnachts-hits', 'weihnachtshits')) {
+    const wi = STATIONS.findIndex((x) => x.short === 'XMAS');
+    if (wi >= 0) { playStation(wi); return 'Weihnachtsmusik kommt!'; }
+  }
   if (has('weihnacht', 'heiligabend', 'advent', 'nikolaus')) {
     if (has('türchen', 'kalender')) { setTimeout(() => FX.advent(), 600); return 'Hier ist dein Türchen!'; }
     const n = daysToXmas(new Date()), a = adventSunday();
@@ -1945,7 +1949,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.8.2';
+const APP_VERSION = '2.8.3';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -2632,6 +2636,7 @@ function buildLights() {
       + '<path class="bulb" d="M' + (x - 4.2) + ' ' + (y + 6) + ' C ' + (x - 6.5) + ' ' + (y + 12) + ' ' + (x - 3.5) + ' ' + (y + 20) + ' ' + x + ' ' + (y + 21) + ' C ' + (x + 3.5) + ' ' + (y + 20) + ' ' + (x + 6.5) + ' ' + (y + 12) + ' ' + (x + 4.2) + ' ' + (y + 6) + ' Z" fill="url(#xbg' + ci + ')"/>'
       + '<ellipse cx="' + (x - 1.6) + '" cy="' + (y + 11) + '" rx="1" ry="3" fill="rgba(255,255,255,.75)"/></g>';
   });
+  window.XL_BULBS = pts.filter(([x]) => x > 0 && x < 1280).map(([x, y], i) => [x, y + 14, cols[i % cols.length][0]]);
   xLights.innerHTML = '<div class="xGlow"></div><svg width="1280" height="44" viewBox="0 0 1280 44">' + defs
     + '<path d="' + wire1 + '" fill="none" stroke="#141814" stroke-width="1.5"/><path d="' + wire2 + '" fill="none" stroke="#252b25" stroke-width="1.1"/>' + lumps + bulbs + '</svg>';
   // Lichtschein der Birnen auf dem Hintergrund
@@ -2722,7 +2727,8 @@ const xSnow = document.createElement('canvas'); xSnow.id = 'xSnow'; xSnow.width 
 $('stage').appendChild(xSnow);
 const xFrost = document.createElement('canvas'); xFrost.id = 'xFrost'; xFrost.width = 1280; xFrost.height = 800;
 $('stage').appendChild(xFrost);
-const LITE_SNOW = document.documentElement.classList.contains('lite');
+const LITE_SNOW = false;   // Qualität regelt sich automatisch (XS.q)
+const snowLow = () => (XS.q || 1) < .7;
 const XS = { cache: {}, back: [], mid: [], front: [], ledges: [], clumps: [], drops: [], last: 0, rectAt: 0, run: false, t: 0, wind: 0, gust: 0, ground: new Float32Array(321) };
 
 /* vorgerenderte weiche Flocken (schnell auf alten Tablets) */
@@ -2777,7 +2783,7 @@ function snowLedges() {
     for (let i = 0; i < n; i++) {
       const px = x + (i + .5) * L2.bw; L2.cap[i] = capAt(L2, px);
       const u = i / n;
-      const base = 5.5 + 2.2 * Math.sin(u * 7.1 + s1) + 1.3 * Math.sin(u * 17.3 + s2) + .8 * Math.sin(u * 41 + s1 * 2);
+      const base = 8 + 2.4 * Math.sin(u * 7.1 + s1) + 1.3 * Math.sin(u * 17.3 + s2) + .8 * Math.sin(u * 41 + s1 * 2);
       L2.h[i] = Math.min(L2.cap[i], Math.max(0, base * (.75 + .25 * Math.sin(u * 3.14))));
     }
     const sv = SNOW_SAVED[Math.round(x) + '_' + Math.round(y) + '_' + Math.round(w)]; if (sv && sv.length === n) for (let i = 0; i < n; i++) L2.h[i] = Math.min(L2.cap[i], sv[i]);
@@ -2817,10 +2823,11 @@ function drawCap(cx, L2, t) {
   cx.save(); cx.globalAlpha = .28; cx.fillStyle = '#000'; cx.beginPath();
   bot.forEach(([px, py], i) => (i ? cx.lineTo(px, py + 3.5) : cx.moveTo(px, py + 1)));
   for (let i = bot.length - 1; i >= 0; i--) cx.lineTo(bot[i][0], bot[i][1]);
-  cx.closePath(); cx.filter = LITE_SNOW ? 'none' : 'blur(2px)'; cx.fill(); cx.restore();
+  cx.closePath(); cx.filter = snowLow() ? 'none' : 'blur(2px)'; cx.fill(); cx.restore();
   // Haube
+  const hr = new Date().getHours(), eve = hr >= 17 || hr < 7;
   const g = cx.createLinearGradient(0, L2.y - 16, 0, L2.y + 4);
-  g.addColorStop(0, '#FFFFFF'); g.addColorStop(.55, '#F3F7FC'); g.addColorStop(1, '#C9D6E6');
+  g.addColorStop(0, eve ? '#F2F6FF' : '#FFFFFF'); g.addColorStop(.55, eve ? '#E2EAF7' : '#F3F7FC'); g.addColorStop(1, eve ? '#AFC0DB' : '#C9D6E6');
   cx.fillStyle = g; cx.beginPath();
   cx.moveTo(x0, edgeY(L2, x0) + .6);
   // weiche Oberkante (Mittelpunkt-Kurven)
@@ -2830,6 +2837,12 @@ function drawCap(cx, L2, t) {
   cx.lineTo(x1, edgeY(L2, x1) + .6);
   for (let i = bot.length - 1; i >= 0; i--) cx.lineTo(bot[i][0], bot[i][1]);
   cx.closePath(); cx.fill();
+  // farbiger Schimmer der Lichterkette auf dem Schnee (obere Reihe)
+  if (!snowLow() && L2.y < 220 && window.XL_BULBS && window.XMAS_ON) {
+    cx.save(); cx.clip(); cx.globalAlpha = eve ? .16 : .07;
+    XL_BULBS.forEach(([bx, by, c]) => { if (bx < L2.x - 60 || bx > L2.x + L2.w + 60) return; const rg = cx.createRadialGradient(bx, L2.y - 8, 0, bx, L2.y - 8, 60); rg.addColorStop(0, c); rg.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = rg; cx.fillRect(bx - 60, L2.y - 70, 120, 90); });
+    cx.restore();
+  }
   // Licht von oben
   cx.strokeStyle = 'rgba(255,255,255,.95)'; cx.lineWidth = 1; cx.beginPath();
   top.forEach(([px, py], i) => (i ? cx.lineTo(px, py + .5) : cx.moveTo(px, py + .5))); cx.stroke();
@@ -2859,7 +2872,7 @@ function snowFrame(now) {
   requestAnimationFrame(snowFrame);
   if (document.hidden) return;
   const dt = Math.min(.05, (now - (XS.last || now)) / 1000); XS.last = now; XS.t += dt;
-  if (LITE_SNOW && (XS.skip = !XS.skip)) return;
+  if (XS.avg > 48 && (XS.skip = !XS.skip)) return;
   const t = XS.t;
   if (now - XS.rectAt > 1200) { XS.rectAt = now; snowLedges(); }
   // Wind: langsames Schwanken + gelegentliche Böen
@@ -2871,7 +2884,7 @@ function snowFrame(now) {
   const lv = ({ wenig: .45, normal: 1, viel: 1.8 })[store.get('snowLevel', 'auto')] || (weather && /schnee/i.test(weather.desc) ? 1.6 : weather && weather.temp > 8 ? .7 : 1);
   // passt sich automatisch an, wenn das Tablet zu langsam wird
   XS.avg = (XS.avg || 16) * .97 + dt * 1000 * .03;
-  if (XS.avg > 38) XS.q = Math.max(.35, (XS.q || 1) - dt * .05); else if (XS.avg < 24) XS.q = Math.min(1, (XS.q || 1) + dt * .02);
+  if (XS.avg > 36) XS.q = Math.max(.35, (XS.q || 1) - dt * .15); else if (XS.avg < 24) XS.q = Math.min(1, (XS.q || 1) + dt * .02);
   const want = (LITE_SNOW ? [40, 35, 4] : [110, 70, 9]).map((v) => Math.round(v * lv * (XS.q || 1)));
   if (XS.extra) want[1] += XS.extra;
   [XS.back, XS.mid, XS.front].forEach((arr, li) => { while (arr.length < want[li]) arr.push(mkFlake(li, !XS.started)); if (arr.length > want[li] + 40) arr.length = want[li] + 40; });
@@ -2928,7 +2941,7 @@ function snowFrame(now) {
   // Kristalle
   for (let i = XS.crystals.length - 1; i >= 0; i--) { const c = XS.crystals[i]; c.y += c.v * dt; c.x += XS.wind * .9 * dt + Math.sin(c.ph += dt) * .3; c.r += c.vr * dt; if (c.y > 840) { XS.crystals.splice(i, 1); continue; } cx.save(); cx.globalAlpha = .85; cx.translate(c.x, c.y); cx.rotate(c.r); cx.drawImage(CRYSTAL, -c.s / 2, -c.s / 2, c.s, c.s); cx.restore(); }
   // Lichterkette schwingt im Wind
-  if (!LITE_SNOW) xLights.style.transform = 'rotate(' + (XS.wind * .004).toFixed(3) + 'deg) translateX(' + (XS.wind * .05).toFixed(2) + 'px)';
+  if (!snowLow()) xLights.style.transform = 'rotate(' + (XS.wind * .004).toFixed(3) + 'deg) translateX(' + (XS.wind * .05).toFixed(2) + 'px)';
   // vordere Ebene: groß und unscharf, nah an der Kamera
   XS.front.forEach((f, i) => { move(f, dt); if (f.y > 830 || f.x < -100 || f.x > 1400) { XS.front[i] = mkFlake(2); return; } const F = FLAKE[f.k]; cx.globalAlpha = f.o; cx.drawImage(F.c, f.x + Math.sin(f.ph) * f.sw - F.s / 2, f.y - F.s / 2); });
   cx.globalAlpha = 1;
@@ -2939,7 +2952,7 @@ const CRYSTAL = (() => { const c = document.createElement('canvas'); c.width = c
   for (let a = 0; a < 6; a++) { g.save(); g.rotate(a * Math.PI / 3); g.lineWidth = 2.2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -27); g.stroke(); g.lineWidth = 1.4; [[-9, 6], [-17, 5], [-23, 3]].forEach(([y, l]) => { g.beginPath(); g.moveTo(0, y); g.lineTo(-l, y - l); g.moveTo(0, y); g.lineTo(l, y - l); g.stroke(); }); g.restore(); }
   g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 3, 0, 6.29); g.fill(); return c; })();
 XS.crystals = [];
-setInterval(() => { if (XS.run && !LITE_SNOW && XS.crystals.length < 2 && Math.random() < .35) XS.crystals.push({ x: 80 + Math.random() * 1120, y: -40, v: 28 + Math.random() * 18, s: 18 + Math.random() * 16, r: Math.random() * 6, vr: (Math.random() - .5) * .8, ph: Math.random() * 6 }); }, 7000);
+setInterval(() => { if (XS.run && !snowLow() && XS.crystals.length < 2 && Math.random() < .35) XS.crystals.push({ x: 80 + Math.random() * 1120, y: -40, v: 28 + Math.random() * 18, s: 18 + Math.random() * 16, r: Math.random() * 6, vr: (Math.random() - .5) * .8, ph: Math.random() * 6 }); }, 7000);
 XS.snowmen = store.get('snowmen', []) || [];
 function drawSnowman(cx, m, dt) {
   m.k = Math.min(1, (m.k || 0) + dt / 4);
