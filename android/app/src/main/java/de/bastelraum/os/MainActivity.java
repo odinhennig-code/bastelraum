@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     }
 
     private static final String URL = "https://odinhennig-code.github.io/bastelraum/";
-    private static final String VERSION = "2.2";
+    private static final String VERSION = "2.3";
 
     private WebView web;
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -480,6 +480,32 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface public boolean isApp() { return true; }
         @JavascriptInterface public String version() { return VERSION; }
+        @JavascriptInterface public void saveFile(final String name, final String mime, final String b64) {
+            new Thread(new Runnable() { @Override public void run() {
+                try {
+                    byte[] data = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                    android.net.Uri uri = null;
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        android.content.ContentValues cv = new android.content.ContentValues();
+                        cv.put(android.provider.MediaStore.Downloads.DISPLAY_NAME, name);
+                        cv.put(android.provider.MediaStore.Downloads.MIME_TYPE, mime);
+                        cv.put(android.provider.MediaStore.Downloads.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS + "/Bastelraum");
+                        uri = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                        java.io.OutputStream o = getContentResolver().openOutputStream(uri); o.write(data); o.close();
+                    } else {
+                        java.io.File dir = new java.io.File(getExternalFilesDir(null), "Bastelraum"); dir.mkdirs();
+                        java.io.File f = new java.io.File(dir, name); java.io.FileOutputStream o = new java.io.FileOutputStream(f); o.write(data); o.close();
+                    }
+                    final android.net.Uri open = uri;
+                    ui.post(new Runnable() { @Override public void run() {
+                        js("window.say && say(" + q("Gespeichert in Downloads/Bastelraum: " + name) + ")");
+                        if (open != null) { try { Intent v = new Intent(Intent.ACTION_VIEW); v.setDataAndType(open, mime); v.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(v); } catch (Exception ignored) {} }
+                    } });
+                } catch (final Exception e) {
+                    ui.post(new Runnable() { @Override public void run() { js("window.say && say(" + q("Speichern ging nicht: " + e.getClass().getSimpleName()) + ")"); } });
+                }
+            } }).start();
+        }
         @JavascriptInterface public void installUpdate(final String url) {
             ui.post(new Runnable() { @Override public void run() {
                 if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
