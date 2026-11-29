@@ -1256,7 +1256,7 @@ function luigiContext() {
     'Stoppuhr: ' + (swStart ? 'läuft' : 'steht') + ' (' + $('swTime').textContent + ')',
     'Radio: ' + (playing ? 'läuft, ' + STATIONS[station].name : 'aus') + '. Sender: ' + STATIONS.map((x) => x.name).join(', '),
     'Wetter: ' + (weather ? weather.temp + ' Grad, ' + weather.desc : 'unbekannt'),
-    'Weihnachten: ' + (window.XMAS_ON ? 'Weihnachtszeit, noch ' + daysToXmas(new Date()) + ' Tage bis Heiligabend, ' + adventSunday() + '. Advent. Du trägst eine Weihnachtsmütze.' : 'nein') + ' Befehle: "adventskalender" öffnet das Türchen, "schlitten" lässt den Schlitten fliegen, "schneesturm".',
+    'Weihnachten: ' + (window.XMAS_ON ? 'Weihnachtszeit, noch ' + daysToXmas(new Date()) + ' Tage bis Heiligabend, ' + adventSunday() + '. Advent. Du trägst eine Weihnachtsmütze.' : 'nein') + ' Befehle: "adventskalender" öffnet das Türchen, "schlitten" lässt den Schlitten fliegen, "schneesturm", "schneemann" baut einen Schneemann.',
     'Material auf der Liste: ' + (mats.slice(0, 25).map((m) => m.qty + '× ' + m.name).join(', ') || 'nichts'),
   ].join('\n');
 }
@@ -1271,6 +1271,7 @@ function luigiExec(cmd) {
     if (lc === 'adventskalender') { FX.advent(); return; }
     if (lc === 'schlitten') { FX.schlitten(); return; }
     if (lc === 'schneesturm') { FX.schneesturm(); return; }
+    if (lc === 'schneemann') { buildSnowman(); return; }
     if (lc === 'stoppuhr start') { luigiDo('stoppuhr'); return; }
     luigiDo(lc);
   } catch (e) {}
@@ -1668,6 +1669,14 @@ const ACTS = [
     try { tone([[220, 0, .08], [180, .03, .1]], 'triangle', 0.08); } catch (e) {}
     await showPose(g, 'laugh', 1800);
   }],
+  ['Schneemann bauen', 2, async (g) => {
+    if (!window.XMAS_ON || view !== 'home') return;
+    const p = Math.random() < .5 ? SPOT.floorL() : SPOT.floorR();
+    if (!await walkerAt(g, p)) return;
+    buildSnowman(B.x + (B.x > 640 ? -50 : 80));
+    await showPose(g, 'glue', 4200); if (!alive(g)) return;
+    await showPose(g, 'thumb', 1800);
+  }],
   ['Schneeflocken fangen', 2, async (g) => {
     if (!window.XMAS_ON) return;
     if (!await walkerAt(g, SPOT.floorL())) return;
@@ -1899,6 +1908,7 @@ function luigiDo(raw) {
     return n > 0 ? 'Noch ' + n + (n === 1 ? ' Tag' : ' Tage') + ' bis Heiligabend.' + (a ? ' Heute brennen ' + a + (a === 1 ? ' Kerze' : ' Kerzen') + ' am Adventskranz.' : '') : 'Frohe Weihnachten!';
   }
   if (has('schneesturm')) { FX.schneesturm(); return 'Huiii, Schneesturm!'; }
+  if (has('schneemann')) { buildSnowman(); return 'Ich bau dir einen Schneemann!'; }
   if (has('wetter', 'grad', 'temperatur', 'regnet', 'kalt', 'warm')) {
     if (!weather) return 'Das Wetter hab ich gerade nicht.';
     return 'Draußen sind es ' + weather.temp + ' Grad, ' + weather.desc.toLowerCase() + '. Gleich: ' + weather.hourly.map((h) => h.t.replace(' Uhr', '') + ' Uhr ' + h.v.replace('°', ' Grad')).slice(0, 2).join(', ') + '.';
@@ -1934,7 +1944,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.8.0';
+const APP_VERSION = '2.8.1';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -2143,6 +2153,8 @@ renderMsg(); renderRadio(); renderMats(); show('home');
       ['Weihnachtsmodus', () => 'Schnee, Lichter, Advent · ' + ({ auto: 'automatisch', on: 'immer an', off: 'aus' }[store.get('xmas', 'auto')]) + (window.XMAS_ON ? ' (aktiv)' : ''), () => { const order = ['auto', 'on', 'off'], cur = store.get('xmas', 'auto'); store.set('xmas', order[(order.indexOf(cur) + 1) % 3]); applyXmas(); setTimeout(render, 50); return fakeRun(['Weihnachtsmodus: ' + store.get('xmas', 'auto')]); }],
       ['Schneemenge', () => ({ auto: 'automatisch (nach echtem Wetter)', wenig: 'wenig', normal: 'normal', viel: 'viel' })[store.get('snowLevel', 'auto')], () => { const o = ['auto', 'wenig', 'normal', 'viel'], c = store.get('snowLevel', 'auto'); store.set('snowLevel', o[(o.indexOf(c) + 1) % 4]); setTimeout(render, 50); return fakeRun(['Schneemenge: ' + store.get('snowLevel', 'auto')]); }],
       ['Lichterkette', () => store.get('lightsWarm', false) ? 'warmweiß' : 'bunt', () => { store.set('lightsWarm', !store.get('lightsWarm', false)); buildLights(); setTimeout(render, 50); return fakeRun(['Lichterkette: ' + (store.get('lightsWarm', false) ? 'warmweiß' : 'bunt')]); }],
+      ['Schnee zurücksetzen', 'Alle Schneehauben neu verteilen', () => { XS.cache = {}; store.set('snowSave', {}); for (const k in SNOW_SAVED) delete SNOW_SAVED[k]; XS.ledges = []; snowLedges(); return fakeRun(['Verteile Schnee neu', 'Fertig']); }],
+      ['Schneemann bauen', 'Auf dem Boden unten', () => { closeAdmin(); setTimeout(() => buildSnowman(), 300); return ''; }],
       ['Adventstürchen öffnen', 'Heutiges Türchen anzeigen', () => { closeAdmin(); setTimeout(() => FX.advent(), 350); return ''; }],
       ['Weihnachtsmütze für Luigi', () => store.get('xmasHat', true) ? 'an' : 'aus', () => { store.set('xmasHat', !store.get('xmasHat', true)); try { bigSprite.last = ''; miniSprite.last = ''; } catch (e) {} setTimeout(render, 50); return fakeRun(['Mütze ' + (store.get('xmasHat', true) ? 'auf' : 'ab')]); }],
       ['Jingle Bells als Wecker', () => store.get('xmasJingle', true) ? 'an' : 'aus', () => { store.set('xmasJingle', !store.get('xmasJingle', true)); setTimeout(render, 50); try { sndAlarm(); } catch (e) {} return fakeRun(['Wecker: ' + (store.get('xmasJingle', true) ? 'Jingle Bells' : 'normal')]); }],
@@ -2847,7 +2859,10 @@ function snowFrame(now) {
   if (XS.storm) XS.storm = Math.max(0, XS.storm - dt * 8);
   const night = view && view.startsWith('night');
   const lv = ({ wenig: .45, normal: 1, viel: 1.8 })[store.get('snowLevel', 'auto')] || (weather && /schnee/i.test(weather.desc) ? 1.6 : weather && weather.temp > 8 ? .7 : 1);
-  const want = (LITE_SNOW ? [40, 35, 4] : [110, 70, 9]).map((v) => Math.round(v * lv));
+  // passt sich automatisch an, wenn das Tablet zu langsam wird
+  XS.avg = (XS.avg || 16) * .97 + dt * 1000 * .03;
+  if (XS.avg > 38) XS.q = Math.max(.35, (XS.q || 1) - dt * .05); else if (XS.avg < 24) XS.q = Math.min(1, (XS.q || 1) + dt * .02);
+  const want = (LITE_SNOW ? [40, 35, 4] : [110, 70, 9]).map((v) => Math.round(v * lv * (XS.q || 1)));
   if (XS.extra) want[1] += XS.extra;
   [XS.back, XS.mid, XS.front].forEach((arr, li) => { while (arr.length < want[li]) arr.push(mkFlake(li, !XS.started)); if (arr.length > want[li] + 40) arr.length = want[li] + 40; });
   XS.started = true;
@@ -2864,6 +2879,7 @@ function snowFrame(now) {
     const gd = XS.ground; for (let i = 0; i < gd.length; i++) gd[i] = Math.max(0, gd[i] - dt * .002);
     for (let p = 0; p < 2; p++) for (let i = 0; i < gd.length - 1; i++) { const d = gd[i] - gd[i + 1]; if (Math.abs(d) > .6) { const m = (Math.abs(d) - .6) * .3 * Math.sign(d); gd[i] -= m; gd[i + 1] += m; } }
     try { if (lbtn.dataset.shape === 'walker' && B.y > 560) { const gx = Math.floor((B.x + 18) / 4); for (let q = -2; q <= 2; q++) { const gi2 = gx + q; if (gi2 >= 0 && gi2 < gd.length) gd[gi2] = Math.max(gd[gi2] * .985, 0); } } } catch (e) {}
+    (XS.snowmen || []).forEach((m) => drawSnowman(cx, m, dt));
     const gg = cx.createLinearGradient(0, 776, 0, 800); gg.addColorStop(0, 'rgba(255,255,255,.95)'); gg.addColorStop(1, 'rgba(205,220,238,.9)');
     cx.fillStyle = gg; cx.beginPath(); cx.moveTo(0, 801);
     for (let i = 0; i < gd.length; i++) cx.lineTo(i * 4, 800 - gd[i]);
@@ -2911,6 +2927,26 @@ const CRYSTAL = (() => { const c = document.createElement('canvas'); c.width = c
   g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 3, 0, 6.29); g.fill(); return c; })();
 XS.crystals = [];
 setInterval(() => { if (XS.run && !LITE_SNOW && XS.crystals.length < 2 && Math.random() < .35) XS.crystals.push({ x: 80 + Math.random() * 1120, y: -40, v: 28 + Math.random() * 18, s: 18 + Math.random() * 16, r: Math.random() * 6, vr: (Math.random() - .5) * .8, ph: Math.random() * 6 }); }, 7000);
+XS.snowmen = store.get('snowmen', []) || [];
+function drawSnowman(cx, m, dt) {
+  m.k = Math.min(1, (m.k || 0) + dt / 4);
+  const age = (Date.now() - m.at) / 60000; const melt = Math.max(0, Math.min(1, (age - 20) / 25));
+  if (melt >= 1) { m.dead = true; return; }
+  const sc = (m.s || 1) * (1 - melt * .55), x = m.x, y = 798, k = m.k;
+  const ball = (by, r, a) => { if (a <= 0) return; const rr = r * Math.min(1, a) * sc; const g = cx.createRadialGradient(x - rr * .35, by - rr * .4, rr * .1, x, by, rr); g.addColorStop(0, '#FFFFFF'); g.addColorStop(.7, '#E3EAF4'); g.addColorStop(1, '#A8B8D0'); cx.fillStyle = g; cx.beginPath(); cx.ellipse(x, by, rr, rr * (1 - melt * .25), 0, 0, 6.29); cx.fill(); };
+  cx.fillStyle = 'rgba(30,40,70,.25)'; cx.beginPath(); cx.ellipse(x + 6, y, 26 * sc, 5 * sc, 0, 0, 6.29); cx.fill();
+  ball(y - 17 * sc, 19, k * 3); ball(y - 44 * sc, 14, k * 3 - 1); ball(y - 65 * sc, 10, k * 3 - 2);
+  if (k >= 1 && melt < .7) {
+    const hy = y - 65 * sc;
+    cx.fillStyle = '#16181C'; cx.beginPath(); cx.arc(x - 3.5 * sc, hy - 2 * sc, 1.3 * sc, 0, 6.29); cx.arc(x + 3.5 * sc, hy - 2 * sc, 1.3 * sc, 0, 6.29); cx.fill();
+    cx.fillStyle = '#F07A1C'; cx.beginPath(); cx.moveTo(x, hy + 1 * sc); cx.lineTo(x + 11 * sc, hy + 3 * sc); cx.lineTo(x, hy + 4 * sc); cx.closePath(); cx.fill();
+    cx.strokeStyle = '#4A3420'; cx.lineWidth = 1.8 * sc; cx.beginPath(); cx.moveTo(x - 12 * sc, y - 47 * sc); cx.lineTo(x - 28 * sc, y - 60 * sc); cx.moveTo(x + 12 * sc, y - 47 * sc); cx.lineTo(x + 27 * sc, y - 57 * sc); cx.stroke();
+    cx.fillStyle = '#C8202B'; cx.fillRect(x - 10 * sc, y - 56 * sc, 20 * sc, 4 * sc); cx.fillRect(x + 3 * sc, y - 56 * sc, 5 * sc, 13 * sc);
+    cx.fillStyle = '#16181C'; cx.fillRect(x - 9 * sc, hy - 10 * sc, 18 * sc, 2.5 * sc); cx.fillRect(x - 6 * sc, hy - 22 * sc, 12 * sc, 12 * sc);
+  }
+}
+setInterval(() => { if (!XS.snowmen) return; XS.snowmen = XS.snowmen.filter((m) => !m.dead); store.set('snowmen', XS.snowmen.map((m) => ({ x: m.x, at: m.at, s: m.s, k: 1 }))); }, 20000);
+function buildSnowman(x) { XS.snowmen = (XS.snowmen || []).filter((m) => !m.dead).slice(-2); XS.snowmen.push({ x: x || 200 + Math.random() * 880, at: Date.now(), s: .9 + Math.random() * .3, k: 0 }); }
 function move(f, dt) { f.y += f.v * dt; f.x += XS.wind * f.d * dt; f.ph += dt * f.fs; }
 function snowBurst(n) { XS.extra = (XS.extra || 0) + (n || 120); setTimeout(() => { XS.extra = Math.max(0, (XS.extra || 0) - (n || 120)); }, 8000); }
 
@@ -3100,6 +3136,7 @@ FX.geschenke = () => {
   let last = 0; fxCanvas(5200, (cx, t) => { const dt = t - last; last = t; P.forEach((p) => { p.y += p.v * dt; p.r += p.vr * dt; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); const s2 = p.s; cx.fillStyle = p.c[0]; cx.fillRect(-s2 / 2, -s2 / 2, s2, s2); cx.fillStyle = p.c[1]; cx.fillRect(-s2 / 10, -s2 / 2, s2 / 5, s2); cx.fillRect(-s2 / 2, -s2 / 10, s2, s2 / 5); cx.beginPath(); cx.ellipse(-s2 / 6, -s2 / 2 - 4, s2 / 6, s2 / 10, -.5, 0, 6.29); cx.ellipse(s2 / 6, -s2 / 2 - 4, s2 / 6, s2 / 10, .5, 0, 6.29); cx.fill(); cx.restore(); }); });
 };
 FX.schneesturm = () => { snowBurst(220); XS.storm = 90; const st = $('stage'); st.classList.add('xWind'); setTimeout(() => st.classList.remove('xWind'), 6000); };
+FX.schneemann = () => buildSnowman();
 FX.advent = () => showAdvent(new Date().getMonth() === 11 ? Math.min(24, new Date().getDate()) : 1, true);
 FX.weihnachtsgruss = () => { popup('Frohe Weihnachten!', 'Schöne Feiertage im Bastelraum – von Odin und Luigi.', 12); setTimeout(() => FX.schlitten(), 600); setTimeout(() => snowBurst(160), 300); };
 
