@@ -301,6 +301,8 @@ header{display:flex;justify-content:space-between;align-items:flex-start}
 .kHead{display:flex;align-items:center;gap:10px}.kHead b{font-size:22px;font-weight:600}.kHead span{font-size:14px;color:rgba(255,255,255,.5)}
 .kHb{height:40px;padding:0 16px;border-radius:999px;font-size:14px}
 .kHb.arm{background:rgba(255,90,90,.35)}
+.kMode{display:flex;background:rgba(0,0,0,.3);border-radius:999px;padding:4px;margin-left:12px}.kMode button{height:34px;padding:0 16px;border-radius:999px;border:0;background:none;color:rgba(255,255,255,.7);font-size:14px}.kMode button.on{background:#fff;color:#111}
+.kCard .kpCols>div:first-child>*:not(.kpLine:first-child){opacity:.25;pointer-events:none}.kCard #kpPad{opacity:.25;pointer-events:none}
 #kGrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:start;padding:2px}
 .kP{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);overflow:hidden;transition:transform .12s}
 .kP:active{transform:scale(.96)}
@@ -509,7 +511,7 @@ input.field::placeholder{color:rgba(255,255,255,.5)}
         </section>
       </div>
       <div id="kPayOv" class="kOv hidden"><div class="kBox kPayBox">
-        <div class="kHead"><b>Bezahlen</b><span style="flex:1"></span><button id="kpClose" class="gb kHb">Zurück</button></div>
+        <div class="kHead"><b>Bezahlen</b><span id="kpMode" class="kMode"><button data-m="bar" class="on">Bar</button><button data-m="karte">Karte / PayPal</button></span><span style="flex:1"></span><button id="kpClose" class="gb kHb">Zurück</button></div>
         <div class="kpCols">
           <div>
             <div class="kpLine"><span>Summe</span><b id="kpTotal"></b></div>
@@ -2062,7 +2064,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.9.1';
+const APP_VERSION = '2.9.2';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -3336,7 +3338,7 @@ setTimeout(adventCheck, 2500);
    Produkte mit Foto, Warenkorb, Bezahlen mit Rückgeld und Trinkgeld,
    Taschenrechner, Tagesabschluss.  Alles in Cent gerechnet.
    ========================================================= */
-const K = { cart: [], edit: null, given: '', tip: 0 };
+const K = { cart: [], edit: null, given: '', tip: 0, mode: 'bar' };
 const kProducts = () => store.get('kProducts', []);
 const kSaveProducts = (p) => localStorage.setItem('bastel_kProducts', JSON.stringify(p));
 const kSales = () => store.get('kSales', []);
@@ -3388,7 +3390,7 @@ const DENOMS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
 function changeParts(c) { const out = []; DENOMS.forEach((d) => { const n = Math.floor(c / d); if (n) { out.push([d, n]); c -= n * d; } }); return out; }
 function kOpenPay() {
   if (!K.cart.length) return;
-  K.given = ''; K.tip = 0; $('kPayOv').classList.remove('hidden'); kPayRender();
+  K.given = ''; K.tip = 0; K.mode = 'bar'; $('kPayOv').classList.remove('hidden'); kPayRender();
 }
 function kPayRender() {
   const total = kTotal(), given = K.given === '' ? 0 : parseEur(K.given);
@@ -3406,7 +3408,9 @@ function kPayRender() {
   if (raw > 0) { tips.push(['Stimmt so (' + keur(raw) + ')', raw]); const r1 = Math.ceil(total / 100) * 100 - total; if (r1 > 0 && r1 < raw) tips.push(['Aufrunden auf ' + keur(total + r1), r1]); const r5 = Math.ceil(total / 500) * 500 - total; if (r5 > 0 && r5 < raw && r5 !== r1) tips.push(['Auf ' + keur(total + r5), r5]); }
   $('kpTips').innerHTML = enough && tips.length ? '<span class="lab">Trinkgeld?</span>' + tips.map(([l, v]) => '<button data-t="' + v + '" class="' + (K.tip === v ? 'on' : '') + '">' + l + '</button>').join('') + (K.tip ? '<button data-t="0">Kein Trinkgeld</button>' : '') : '';
   $('kpTipInfo').textContent = K.tip ? 'Trinkgeld: ' + keur(K.tip) + ' – danke!' : '';
-  $('kpDone').disabled = !enough;
+  document.querySelectorAll('#kpMode button').forEach((b) => b.classList.toggle('on', b.dataset.m === K.mode));
+  $('kPayOv').classList.toggle('kCard', K.mode === 'karte');
+  $('kpDone').disabled = K.mode === 'karte' ? false : !enough;
 }
 function kKey(k) {
   let g = K.given;
@@ -3417,8 +3421,8 @@ function kKey(k) {
   K.given = g; K.tip = 0; kPayRender();
 }
 function kFinish() {
-  const total = kTotal(), given = parseEur(K.given);
-  const sale = { at: Date.now(), items: K.cart.map((c) => ({ id: c.id, name: c.name, price: c.price, qty: c.qty })), total, given, tip: K.tip, change: Math.max(0, given - total - K.tip) };
+  const total = kTotal(), card = K.mode === 'karte', given = card ? total : parseEur(K.given);
+  const sale = { at: Date.now(), pay: card ? 'karte' : 'bar', items: K.cart.map((c) => ({ id: c.id, name: c.name, price: c.price, qty: c.qty })), total, given, tip: card ? 0 : K.tip, change: card ? 0 : Math.max(0, given - total - K.tip) };
   const all = kSales(); all.push(sale); store.set('kSales', all.slice(-2000));
   K.cart = []; $('kPayOv').classList.add('hidden');
   try { tone([[1046, 0, .12], [1318, .1, .12], [1568, .2, .25]], 'sine', 0.1); } catch (e) {}
@@ -3455,10 +3459,10 @@ function kReport() {
   const day = new Date().toDateString(), S = kSales().filter((s2) => new Date(s2.at).toDateString() === day);
   const sum = S.reduce((a, s2) => a + s2.total, 0), tips = S.reduce((a, s2) => a + (s2.tip || 0), 0);
   const per = {}; S.forEach((s2) => s2.items.forEach((it) => { per[it.name] = per[it.name] || [0, 0]; per[it.name][0] += it.qty; per[it.name][1] += it.qty * it.price; }));
-  const start = store.get('kFloat', 0);
-  $('krBody').innerHTML = '<div class="krTop"><div><span>Umsatz</span><b>' + keur(sum) + '</b></div><div><span>Trinkgeld</span><b>' + keur(tips) + '</b></div><div><span>Verkäufe</span><b>' + S.length + '</b></div><div><span>Bargeld in der Kasse</span><b>' + keur(start + sum + tips) + '</b></div></div>'
+  const start = store.get('kFloat', 0), cardSum = S.filter((x) => x.pay === 'karte').reduce((a, x) => a + x.total, 0);
+  $('krBody').innerHTML = '<div class="krTop"><div><span>Umsatz</span><b>' + keur(sum) + '</b></div><div><span>Trinkgeld</span><b>' + keur(tips) + '</b></div><div><span>Verkäufe</span><b>' + S.length + '</b></div><div><span>Bargeld in der Kasse</span><b>' + keur(start + sum - cardSum + tips) + '</b>' + (cardSum ? '<span>davon Karte: ' + keur(cardSum) + '</span>' : '') + '</div></div>'
     + '<div class="krCols"><div><h4>Verkaufte Produkte</h4>' + (Object.keys(per).length ? Object.entries(per).sort((a, b) => b[1][1] - a[1][1]).map(([n, [q, v]]) => '<div class="krL"><span>' + q + '× ' + esc(n) + '</span><b>' + keur(v) + '</b></div>').join('') : '<div class="kEmpty">Noch nichts verkauft</div>') + '</div>'
-    + '<div><h4>Letzte Verkäufe</h4>' + S.slice(-12).reverse().map((s2) => '<div class="krL"><span>' + new Date(s2.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' · ' + s2.items.reduce((a, i) => a + i.qty, 0) + ' Teile' + (s2.tip ? ' · +' + keur(s2.tip) + ' Tip' : '') + '</span><b>' + keur(s2.total) + '</b></div>').join('') + '</div></div>'
+    + '<div><h4>Letzte Verkäufe</h4>' + S.slice(-12).reverse().map((s2) => '<div class="krL"><span>' + new Date(s2.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' · ' + s2.items.reduce((a, i) => a + i.qty, 0) + ' Teile' + (s2.pay === 'karte' ? ' · Karte' : '') + (s2.tip ? ' · +' + keur(s2.tip) + ' Tip' : '') + '</span><b>' + keur(s2.total) + '</b></div>').join('') + '</div></div>'
     + '<div class="krFloat">Wechselgeld zu Beginn: <input id="krFloat" inputmode="decimal" value="' + (start / 100).toFixed(2).replace('.', ',') + '"> €</div>';
   $('krFloat').onchange = (e) => { store.set('kFloat', parseEur(e.target.value)); kReport(); };
   $('kRep').classList.remove('hidden');
@@ -3481,6 +3485,7 @@ $('kpPad').addEventListener('click', (e) => { const k = e.target.closest('button
 $('kpQuick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; K.given = (+b.dataset.q / 100).toFixed(2).replace('.', ','); K.tip = 0; kPayRender(); });
 $('kpTips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; K.tip = +b.dataset.t; kPayRender(); });
 $('kpDone').onclick = kFinish;
+$('kpMode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; K.mode = b.dataset.m; K.tip = 0; kPayRender(); });
 $('kCalcBtn').onclick = () => { $('kCalc').classList.remove('hidden'); kcRender(); };
 $('kcClose').onclick = () => $('kCalc').classList.add('hidden');
 $('kcPad').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) kcKey(k.dataset.k); });
