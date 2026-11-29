@@ -295,6 +295,57 @@ header{display:flex;justify-content:space-between;align-items:flex-start}
 .view{flex:1;min-height:0}
 .grid3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;height:100%}
 .col{display:flex;flex-direction:column;gap:20px;min-height:0}
+.kWrap{display:flex;gap:18px;height:100%}
+.kLeft{flex:1.65;border-radius:34px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.kRight{flex:1;border-radius:34px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.kHead{display:flex;align-items:center;gap:10px}.kHead b{font-size:22px;font-weight:600}.kHead span{font-size:14px;color:rgba(255,255,255,.5)}
+.kHb{height:40px;padding:0 16px;border-radius:999px;font-size:14px}
+.kHb.arm{background:rgba(255,90,90,.35)}
+#kGrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:start;padding:2px}
+.kP{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);overflow:hidden;transition:transform .12s}
+.kP:active{transform:scale(.96)}
+.kP img,.kPh{width:100%;aspect-ratio:1.35;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:rgba(255,255,255,.9)}
+.kAdd .kPh{background:rgba(255,255,255,.05);font-size:40px;font-weight:300}
+.kP b{font-size:15px;font-weight:600;padding:8px 12px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kP span{font-size:14px;color:#FFC56B;padding:2px 12px 10px}.kAdd span{color:rgba(255,255,255,.5)}
+.kP em{position:absolute;top:8px;right:8px;min-width:28px;height:28px;border-radius:999px;background:#FFB648;color:#1a1208;font-style:normal;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.kHint{font-size:12.5px;color:rgba(255,255,255,.35);text-align:center}
+#kCart{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.kRow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.05)}
+.kRow .kn{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kRow .kv{font-size:15px;font-weight:600;min-width:78px;text-align:right}
+.kq{display:flex;align-items:center;gap:8px}.kq button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px}.kq b{min-width:18px;text-align:center}
+.kEmpty{color:rgba(255,255,255,.4);font-size:14px;text-align:center;padding:30px 10px}
+.kTot{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);padding-top:10px}.kTot span{color:rgba(255,255,255,.6)}.kTot b{font-size:36px;font-weight:700}
+.kPayBtn{width:100%;height:58px;border-radius:999px;border:0;background:linear-gradient(135deg,#FFC56B,#FF8A3D);color:#2a1606;font-size:19px;font-weight:700;margin-top:4px}
+.kPayBtn:disabled{opacity:.35}
+.kOv{position:absolute;inset:-10px;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(4,5,10,.6)}
+.kBox{border-radius:30px;padding:22px 26px;background:rgba(24,26,36,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.kPayBox{width:1060px}.kpCols{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:14px}
+.kpLine{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0}.kpLine span{color:rgba(255,255,255,.6);font-size:16px}.kpLine b{font-size:26px}.kpLine.big b{font-size:38px;color:#FFC56B}
+#kpChange.ok{color:#7CE38B;font-size:40px}#kpChange.miss{color:#FF9A8F}
+#kpQuick{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}#kpQuick button,#kpTips button{height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:14.5px}
+#kpParts{display:flex;flex-wrap:wrap;gap:8px;min-height:10px;margin:4px 0 10px}
+#kpParts span{display:flex;align-items:center;gap:4px}
+#kpParts .note i{font-style:normal;display:flex;align-items:center;justify-content:center;width:62px;height:34px;border-radius:5px;background:linear-gradient(135deg,#7FB6E8,#4E7FB8);color:#fff;font-weight:700;font-size:13px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+#kpParts .coin i{font-style:normal;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F3DA8A,#C9A43E);color:#3a2a06;font-weight:700;font-size:11px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+#kpParts .coin.bi i{background:radial-gradient(circle at 35% 35%,#EDEDED,#A9A9A9 55%,#D4B050 56%,#C9A43E)}
+#kpParts .coin.cu i{background:radial-gradient(circle at 35% 35%,#E8A27A,#B5653A);color:#2a1206;width:32px;height:32px}
+#kpParts b{font-size:13px;color:rgba(255,255,255,.7)}
+#kpTips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#kpTips .lab{font-size:14px;color:rgba(255,255,255,.6);margin-right:4px}#kpTips button.on{background:#7CE38B;color:#0d2a12;border-color:#7CE38B}
+#kpTipInfo{font-size:15px;color:#7CE38B;margin-top:8px;min-height:20px}
+#kpPad,#kcPad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#kpPad button,#kcPad button{height:62px;border-radius:16px;border:0;background:rgba(255,255,255,.09);color:#fff;font-size:24px;font-weight:500}
+#kpPad button:active,#kcPad button:active{background:rgba(255,255,255,.2)}
+#kpPad .wide{grid-column:span 3;height:48px;font-size:16px}
+.kCalcBox{width:420px}.kcScreen{margin:12px 0;padding:14px 18px;border-radius:18px;background:rgba(0,0,0,.35);text-align:right;display:flex;flex-direction:column}.kcScreen span{font-size:16px;color:rgba(255,255,255,.5);min-height:20px}.kcScreen b{font-size:38px;font-weight:600;word-break:break-all}
+#kcPad{grid-template-columns:repeat(4,1fr)}#kcPad .op{background:rgba(255,182,72,.25);color:#FFC56B}#kcPad button[data-k="0"]{grid-column:span 2}
+.kRepBox{width:1000px;max-height:640px;display:flex;flex-direction:column}#krBody{overflow:auto;margin-top:14px}
+.krTop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.krTop div{padding:14px;border-radius:16px;background:rgba(255,255,255,.06);display:flex;flex-direction:column;gap:4px}.krTop span{font-size:13px;color:rgba(255,255,255,.5)}.krTop b{font-size:26px}
+.krCols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}.krCols h4{margin:0 0 8px;font-size:14px;color:rgba(255,255,255,.55);font-weight:500}
+.krL{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px}
+.krFloat{margin-top:14px;font-size:14px;color:rgba(255,255,255,.6)}.krFloat input{width:90px;margin:0 6px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.3);color:#fff;font-size:15px;text-align:right}
+.kEdBox{width:720px}.kEdCols{display:flex;gap:18px;margin-top:14px}
+#kEdPic{all:unset;cursor:pointer;width:220px;height:180px;border-radius:20px;border:2px dashed rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;text-align:center;color:rgba(255,255,255,.55);font-size:14px;overflow:hidden}#kEdPic img{width:100%;height:100%;object-fit:cover}
+.kIn{height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.3);color:#fff;padding:0 16px;font-size:17px;outline:none}
 #dock{align-self:center;display:flex;gap:6px;padding:8px;border-radius:999px}
 #dock button{width:56px;height:56px;border-radius:999px;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
 #dock button.on{background:rgba(255,255,255,.22)}
@@ -443,6 +494,62 @@ input.field::placeholder{color:rgba(255,255,255,.5)}
     </div>
 
     <!-- ================= MATERIAL ================= -->
+    <div id="vKasse" class="view hidden">
+      <div class="kWrap">
+        <section class="glass fade kLeft">
+          <div class="kHead"><b>Kasse</b><span id="kToday"></span><span style="flex:1"></span><button id="kCalcBtn" class="gb kHb">Rechner</button><button id="kRepBtn" class="gb kHb">Tagesabschluss</button></div>
+          <div id="kGrid"></div>
+          <div class="kHint">Antippen = verkaufen · Lange drücken = bearbeiten</div>
+        </section>
+        <section class="glass fade kRight" style="animation-delay:.1s">
+          <div class="kHead"><b>Warenkorb</b><span style="flex:1"></span><button id="kClear" class="gb kHb">Leeren</button></div>
+          <div id="kCart"></div>
+          <div class="kTot"><span>Summe</span><b id="kSum">0,00 €</b></div>
+          <button id="kPay" class="kPayBtn">Bezahlen</button>
+        </section>
+      </div>
+      <div id="kPayOv" class="kOv hidden"><div class="kBox kPayBox">
+        <div class="kHead"><b>Bezahlen</b><span style="flex:1"></span><button id="kpClose" class="gb kHb">Zurück</button></div>
+        <div class="kpCols">
+          <div>
+            <div class="kpLine"><span>Summe</span><b id="kpTotal"></b></div>
+            <div class="kpLine big"><span>Gegeben</span><b id="kpGiven"></b></div>
+            <div id="kpQuick"></div>
+            <div class="kpLine"><span>Rückgeld</span><b id="kpChange"></b></div>
+            <div id="kpParts"></div>
+            <div id="kpTips"></div>
+            <div id="kpTipInfo"></div>
+          </div>
+          <div>
+            <div id="kpPad"><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k=",">,</button><button data-k="0">0</button><button data-k="⌫">⌫</button><button data-k="C" class="wide">Löschen</button></div>
+            <button id="kpDone" class="kPayBtn">Verkauf abschließen</button>
+          </div>
+        </div>
+      </div></div>
+      <div id="kCalc" class="kOv hidden"><div class="kBox kCalcBox">
+        <div class="kHead"><b>Taschenrechner</b><span style="flex:1"></span><button id="kcClose" class="gb kHb">Schließen</button></div>
+        <div class="kcScreen"><span id="kcRes"></span><b id="kcDisp">0</b></div>
+        <div id="kcPad"><button data-k="C">C</button><button data-k="⌫">⌫</button><button data-k="÷" class="op">÷</button><button data-k="×" class="op">×</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="-" class="op">-</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="+" class="op">+</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="=" class="op">=</button><button data-k="0">0</button><button data-k=",">,</button></div>
+        <button id="kcToCart" class="gb kHb" style="width:100%;margin-top:10px;height:48px">Ergebnis in den Warenkorb</button>
+      </div></div>
+      <div id="kRep" class="kOv hidden"><div class="kBox kRepBox">
+        <div class="kHead"><b>Tagesabschluss</b><span style="flex:1"></span><button id="krUndo" class="gb kHb">Letzten Verkauf stornieren</button><button id="krClose" class="gb kHb">Schließen</button></div>
+        <div id="krBody"></div>
+      </div></div>
+      <div id="kEd" class="kOv hidden"><div class="kBox kEdBox">
+        <div class="kHead"><b id="kEdTitle">Neues Produkt</b></div>
+        <div class="kEdCols">
+          <button id="kEdPic"></button>
+          <div style="display:flex;flex-direction:column;gap:12px;flex:1">
+            <input id="kEdName" class="kIn" placeholder="Name, z. B. Harz-Anhänger" autocomplete="off">
+            <input id="kEdPrice" class="kIn" placeholder="Preis, z. B. 4,50" inputmode="decimal" autocomplete="off">
+            <div style="display:flex;gap:10px;margin-top:auto"><button id="kEdDel" class="gb kHb" style="color:#FF9A8F">Löschen</button><span style="flex:1"></span><button id="kEdCancel" class="gb kHb">Abbrechen</button><button id="kEdSave" class="kPayBtn" style="width:auto;padding:0 26px;height:48px;margin:0">Speichern</button></div>
+          </div>
+        </div>
+        <input id="kEdFile" type="file" accept="image/*" capture="environment" style="display:none">
+      </div></div>
+    </div>
+
     <div id="vMat" class="view hidden">
       <section class="glass fade" style="height:100%;border-radius:34px;padding:24px 30px;display:flex;flex-direction:column;gap:16px">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -470,6 +577,7 @@ input.field::placeholder{color:rgba(255,255,255,.5)}
     <nav id="dock" class="glass">
       <button data-view="home" class="nav on" aria-label="Start"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
       <button data-view="mat" class="nav" aria-label="Material"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></button>
+      <button data-view="kasse" class="nav" aria-label="Kasse"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M6 10V5h8v5M14 7h4l1 3M7 14h2M11 14h2M15 14h2M7 17h10"/></svg></button>
       <button data-view="radio" class="nav" aria-label="Radio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
       <button id="setBtn" class="nav" aria-label="Einstellungen" style="width:56px;height:56px;border-radius:999px;border:0;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button data-view="night" class="nav" aria-label="Nachtmodus (zweimal tippen)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -648,6 +756,7 @@ function show(v) {
   $('vHome').classList.toggle('hidden', v !== 'home');
   $('vRadio').classList.toggle('hidden', v !== 'radio');
   $('vMat').classList.toggle('hidden', v !== 'mat');
+  $('vKasse').classList.toggle('hidden', v !== 'kasse');
   $('night1').classList.toggle('hidden', v !== 'night');
   $('night2').classList.toggle('hidden', v !== 'night2');
   document.querySelectorAll('#dock button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
@@ -1903,6 +2012,7 @@ function luigiDo(raw) {
   // Uhrzeit, Datum, Wetter
   if (has('wie spät', 'uhrzeit', 'wie viel uhr')) { const d = new Date(); return 'Es ist ' + d.getHours() + ':' + p2(d.getMinutes()) + ' Uhr.'; }
   if (has('welcher tag', 'datum', 'heute ist')) return 'Heute ist ' + new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + '.';
+  if (has('kasse', 'verkaufen', 'kassenmodus')) { show('kasse'); return 'Kasse ist offen. Viel Erfolg auf dem Markt!'; }
   if (has('weihnachtsmusik', 'weihnachtslieder', 'weihnachtsradio', 'weihnachtssong', 'weihnachts-hits', 'weihnachtshits')) {
     const wi = STATIONS.findIndex((x) => x.short === 'XMAS');
     if (wi >= 0) { playStation(wi); return 'Weihnachtsmusik kommt!'; }
@@ -1944,13 +2054,13 @@ let lastTouch = Date.now();
 setInterval(() => {
   const ringing = timers.some((t) => left(t) <= 0);
   const busy = !$('sheet').classList.contains('hidden') || document.activeElement && document.activeElement.tagName === 'INPUT';
-  if (!ringing && !busy && !L.open && !view.startsWith('night') && Date.now() - lastTouch > IDLE_MS) show('night2');
+  if (!ringing && !busy && !L.open && !view.startsWith('night') && view !== 'kasse' && Date.now() - lastTouch > IDLE_MS) show('night2');
 }, 5000);
 
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.8.5';
+const APP_VERSION = '2.9.0';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -3218,6 +3328,177 @@ setInterval(tickClockXmas, 1000);
 applyXmas();
 setInterval(() => { const on = xmasOn(); if (on !== window.XMAS_ON) applyXmas(); else if (on) paintCandles(); }, 60000);
 setTimeout(adventCheck, 2500);
+
+/* =========================================================
+   KASSE – für den Weihnachtsmarkt
+   Produkte mit Foto, Warenkorb, Bezahlen mit Rückgeld und Trinkgeld,
+   Taschenrechner, Tagesabschluss.  Alles in Cent gerechnet.
+   ========================================================= */
+const K = { cart: [], edit: null, given: '', tip: 0 };
+const kProducts = () => store.get('kProducts', []);
+const kSaveProducts = (p) => localStorage.setItem('bastel_kProducts', JSON.stringify(p));
+const kSales = () => store.get('kSales', []);
+const keur = (c) => (c / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+const parseEur = (t) => { const v = parseFloat(String(t).replace(/[^\d,.-]/g, '').replace(',', '.')); return isNaN(v) ? 0 : Math.round(v * 100); };
+const kTotal = () => K.cart.reduce((a, it) => a + it.price * it.qty, 0);
+const PALETTE = ['#E0414C', '#1F8A4C', '#C99A2E', '#2F6FD8', '#B04CD9', '#E07A2E'];
+
+function kRender() {
+  const P = kProducts(), box = $('kGrid');
+  box.innerHTML = P.map((p) => '<button class="kP" data-id="' + p.id + '">'
+    + (p.img ? '<img src="' + p.img + '" alt="">' : '<div class="kPh" style="background:' + PALETTE[p.id % PALETTE.length] + '">' + esc(p.name.slice(0, 2).toUpperCase()) + '</div>')
+    + '<b>' + esc(p.name) + '</b><span>' + keur(p.price) + '</span>' + (K.cart.find((c) => c.id === p.id) ? '<em>' + K.cart.find((c) => c.id === p.id).qty + '</em>' : '') + '</button>').join('')
+    + '<button class="kP kAdd" id="kAddP"><div class="kPh">+</div><b>Produkt</b><span>hinzufügen</span></button>';
+  const cl = $('kCart');
+  cl.innerHTML = K.cart.length ? K.cart.map((it, i) => '<div class="kRow"><span class="kn">' + esc(it.name) + '</span><span class="kq"><button data-m="' + i + '">−</button><b>' + it.qty + '</b><button data-p="' + i + '">+</button></span><span class="kv">' + keur(it.price * it.qty) + '</span></div>').join('')
+    : '<div class="kEmpty">Produkt antippen, um es zu verkaufen</div>';
+  $('kSum').textContent = keur(kTotal());
+  $('kPay').disabled = !K.cart.length;
+  const today = kSales().filter((s2) => new Date(s2.at).toDateString() === new Date().toDateString());
+  $('kToday').textContent = 'Heute: ' + today.length + ' Verkäufe · ' + keur(today.reduce((a, s2) => a + s2.total, 0));
+}
+function kAdd(id) {
+  const p = kProducts().find((x) => x.id === id); if (!p) return;
+  const ex = K.cart.find((c) => c.id === id);
+  if (ex) ex.qty++; else K.cart.push({ id, name: p.name, price: p.price, qty: 1 });
+  try { tone([[1320, 0, .05], [1760, .04, .06]], 'sine', 0.06); } catch (e) {}
+  kRender();
+}
+
+/* ---------- Produkt anlegen / bearbeiten ---------- */
+function kEditor(p) {
+  K.edit = p ? Object.assign({}, p) : { id: Date.now() % 1e9, name: '', price: 0, img: '' };
+  const o = $('kEd'); o.classList.remove('hidden');
+  $('kEdTitle').textContent = p ? 'Produkt bearbeiten' : 'Neues Produkt';
+  $('kEdName').value = K.edit.name; $('kEdPrice').value = K.edit.price ? (K.edit.price / 100).toFixed(2).replace('.', ',') : '';
+  $('kEdDel').style.display = p ? '' : 'none';
+  kEdImg();
+}
+function kEdImg() { $('kEdPic').innerHTML = K.edit.img ? '<img src="' + K.edit.img + '" alt="">' : '<span>Foto aufnehmen<br>oder auswählen</span>'; }
+function kPhoto(file) {
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), S = 320, k = Math.max(S / im.width, S / im.height); c.width = c.height = S; c.getContext('2d').drawImage(im, (S - im.width * k) / 2, (S - im.height * k) / 2, im.width * k, im.height * k); K.edit.img = c.toDataURL('image/jpeg', .78); kEdImg(); }; im.src = r.result; };
+  r.readAsDataURL(file);
+}
+
+/* ---------- Bezahlen: gegeben, Rückgeld, Trinkgeld ---------- */
+const DENOMS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+function changeParts(c) { const out = []; DENOMS.forEach((d) => { const n = Math.floor(c / d); if (n) { out.push([d, n]); c -= n * d; } }); return out; }
+function kOpenPay() {
+  if (!K.cart.length) return;
+  K.given = ''; K.tip = 0; $('kPayOv').classList.remove('hidden'); kPayRender();
+}
+function kPayRender() {
+  const total = kTotal(), given = K.given === '' ? 0 : parseEur(K.given);
+  $('kpTotal').textContent = keur(total);
+  $('kpGiven').textContent = K.given === '' ? '0,00 €' : K.given.replace('.', ',') + ' €';
+  const quick = [total, Math.ceil(total / 500) * 500, Math.ceil(total / 1000) * 1000, Math.ceil(total / 2000) * 2000, 5000, 10000].filter((v, i, a) => v >= total && a.indexOf(v) === i).slice(0, 5);
+  $('kpQuick').innerHTML = quick.map((v) => '<button data-q="' + v + '">' + (v === total ? 'Passend' : keur(v)) + '</button>').join('');
+  const enough = given >= total && given > 0, change = Math.max(0, given - total - K.tip);
+  $('kpChange').textContent = enough ? keur(change) : given ? 'noch ' + keur(total - given) : '–';
+  $('kpChange').className = enough ? 'ok' : given ? 'miss' : '';
+  $('kpParts').innerHTML = enough && change ? changeParts(change).map(([d, n]) => '<span class="' + (d >= 500 ? 'note' : 'coin') + (d >= 100 && d < 500 ? ' bi' : '') + (d < 10 ? ' cu' : '') + '"><i>' + (d >= 100 ? d / 100 : d) + (d >= 100 ? ' €' : ' ct') + '</i>' + (n > 1 ? '<b>×' + n + '</b>' : '') + '</span>').join('') : '';
+  // Trinkgeld
+  const raw = Math.max(0, given - total);
+  const tips = [];
+  if (raw > 0) { tips.push(['Stimmt so (' + keur(raw) + ')', raw]); const r1 = Math.ceil(total / 100) * 100 - total; if (r1 > 0 && r1 < raw) tips.push(['Aufrunden auf ' + keur(total + r1), r1]); const r5 = Math.ceil(total / 500) * 500 - total; if (r5 > 0 && r5 < raw && r5 !== r1) tips.push(['Auf ' + keur(total + r5), r5]); }
+  $('kpTips').innerHTML = enough && tips.length ? '<span class="lab">Trinkgeld?</span>' + tips.map(([l, v]) => '<button data-t="' + v + '" class="' + (K.tip === v ? 'on' : '') + '">' + l + '</button>').join('') + (K.tip ? '<button data-t="0">Kein Trinkgeld</button>' : '') : '';
+  $('kpTipInfo').textContent = K.tip ? 'Trinkgeld: ' + keur(K.tip) + ' – danke!' : '';
+  $('kpDone').disabled = !enough;
+}
+function kKey(k) {
+  let g = K.given;
+  if (k === 'C') g = '';
+  else if (k === '⌫') g = g.slice(0, -1);
+  else if (k === ',') { if (!g.includes(',')) g = (g || '0') + ','; }
+  else { if (g.includes(',') && g.split(',')[1].length >= 2) return; if (g === '0') g = ''; if (g.replace(',', '').length < 7) g += k; }
+  K.given = g; K.tip = 0; kPayRender();
+}
+function kFinish() {
+  const total = kTotal(), given = parseEur(K.given);
+  const sale = { at: Date.now(), items: K.cart.map((c) => ({ id: c.id, name: c.name, price: c.price, qty: c.qty })), total, given, tip: K.tip, change: Math.max(0, given - total - K.tip) };
+  const all = kSales(); all.push(sale); store.set('kSales', all.slice(-2000));
+  K.cart = []; $('kPayOv').classList.add('hidden');
+  try { tone([[1046, 0, .12], [1318, .1, .12], [1568, .2, .25]], 'sine', 0.1); } catch (e) {}
+  say('Verkauf gespeichert ✓' + (sale.tip ? ' · Trinkgeld ' + keur(sale.tip) : ''));
+  kRender();
+}
+
+/* ---------- Taschenrechner ---------- */
+const KC = { expr: '' };
+function kcRender() { $('kcDisp').textContent = KC.expr || '0'; let r = ''; try { if (/[+\-×÷]/.test(KC.expr)) { const v = kcEval(KC.expr); if (isFinite(v)) r = '= ' + kcFmt(v); } } catch (e) {} $('kcRes').textContent = r; }
+function kcFmt(v) { return (Math.round(v * 100) / 100).toLocaleString('de-DE', { maximumFractionDigits: 2 }); }
+function kcEval(e) {
+  const t = e.replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '.');
+  if (!/^[\d.+\-*/ ]+$/.test(t)) throw 0;
+  // kleiner Rechner ohne eval: Punkt vor Strich
+  const tok = t.match(/\d*\.?\d+|[+\-*/]/g) || []; const nums = [], ops = [];
+  const ap = () => { const b = nums.pop(), a = nums.pop(), o = ops.pop(); nums.push(o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : a / b); };
+  const pr = (o) => (o === '+' || o === '-' ? 1 : 2);
+  tok.forEach((x) => { if (/[+\-*/]/.test(x)) { while (ops.length && pr(ops[ops.length - 1]) >= pr(x)) ap(); ops.push(x); } else nums.push(parseFloat(x)); });
+  while (ops.length) ap(); return nums[0];
+}
+function kcKey(k) {
+  if (k === 'C') KC.expr = '';
+  else if (k === '⌫') KC.expr = KC.expr.slice(0, -1);
+  else if (k === '=') { try { KC.expr = kcFmt(kcEval(KC.expr)).replace(/\./g, ''); } catch (e) {} }
+  else if (/[+\-×÷]/.test(k)) { if (!KC.expr) return; if (/[+\-×÷]$/.test(KC.expr)) KC.expr = KC.expr.slice(0, -1); KC.expr += k; }
+  else KC.expr += k;
+  kcRender();
+}
+
+/* ---------- Tagesabschluss ---------- */
+function kReport() {
+  const day = new Date().toDateString(), S = kSales().filter((s2) => new Date(s2.at).toDateString() === day);
+  const sum = S.reduce((a, s2) => a + s2.total, 0), tips = S.reduce((a, s2) => a + (s2.tip || 0), 0);
+  const per = {}; S.forEach((s2) => s2.items.forEach((it) => { per[it.name] = per[it.name] || [0, 0]; per[it.name][0] += it.qty; per[it.name][1] += it.qty * it.price; }));
+  const start = store.get('kFloat', 0);
+  $('krBody').innerHTML = '<div class="krTop"><div><span>Umsatz</span><b>' + keur(sum) + '</b></div><div><span>Trinkgeld</span><b>' + keur(tips) + '</b></div><div><span>Verkäufe</span><b>' + S.length + '</b></div><div><span>Bargeld in der Kasse</span><b>' + keur(start + sum + tips) + '</b></div></div>'
+    + '<div class="krCols"><div><h4>Verkaufte Produkte</h4>' + (Object.keys(per).length ? Object.entries(per).sort((a, b) => b[1][1] - a[1][1]).map(([n, [q, v]]) => '<div class="krL"><span>' + q + '× ' + esc(n) + '</span><b>' + keur(v) + '</b></div>').join('') : '<div class="kEmpty">Noch nichts verkauft</div>') + '</div>'
+    + '<div><h4>Letzte Verkäufe</h4>' + S.slice(-12).reverse().map((s2) => '<div class="krL"><span>' + new Date(s2.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' · ' + s2.items.reduce((a, i) => a + i.qty, 0) + ' Teile' + (s2.tip ? ' · +' + keur(s2.tip) + ' Tip' : '') + '</span><b>' + keur(s2.total) + '</b></div>').join('') + '</div></div>'
+    + '<div class="krFloat">Wechselgeld zu Beginn: <input id="krFloat" inputmode="decimal" value="' + (start / 100).toFixed(2).replace('.', ',') + '"> €</div>';
+  $('krFloat').onchange = (e) => { store.set('kFloat', parseEur(e.target.value)); kReport(); };
+  $('kRep').classList.remove('hidden');
+}
+
+/* ---------- Bedienung ---------- */
+$('kGrid').addEventListener('click', (e) => {
+  const b = e.target.closest('.kP'); if (!b) return;
+  if (b.id === 'kAddP') { kEditor(null); return; }
+  if (b._lp) { b._lp = false; return; }
+  kAdd(+b.dataset.id);
+});
+$('kGrid').addEventListener('pointerdown', (e) => { const b = e.target.closest('.kP:not(.kAdd)'); if (!b) return; clearTimeout(b._t); b._t = setTimeout(() => { b._lp = true; kEditor(kProducts().find((p) => p.id === +b.dataset.id)); }, 650); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => $('kGrid').addEventListener(ev, (e) => { const b = e.target.closest('.kP'); if (b) clearTimeout(b._t); }));
+$('kCart').addEventListener('click', (e) => { const m = e.target.dataset.m, p = e.target.dataset.p; if (m != null) { const it = K.cart[+m]; it.qty--; if (it.qty <= 0) K.cart.splice(+m, 1); kRender(); } if (p != null) { K.cart[+p].qty++; kRender(); } });
+$('kClear').onclick = () => { K.cart = []; kRender(); };
+$('kPay').onclick = kOpenPay;
+$('kpClose').onclick = () => $('kPayOv').classList.add('hidden');
+$('kpPad').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) kKey(k.dataset.k); });
+$('kpQuick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; K.given = (+b.dataset.q / 100).toFixed(2).replace('.', ','); K.tip = 0; kPayRender(); });
+$('kpTips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; K.tip = +b.dataset.t; kPayRender(); });
+$('kpDone').onclick = kFinish;
+$('kCalcBtn').onclick = () => { $('kCalc').classList.remove('hidden'); kcRender(); };
+$('kcClose').onclick = () => $('kCalc').classList.add('hidden');
+$('kcPad').addEventListener('click', (e) => { const k = e.target.closest('button'); if (k) kcKey(k.dataset.k); });
+$('kcToCart').onclick = () => { try { const v = Math.round(kcEval(KC.expr || '0') * 100); if (v > 0) { K.cart.push({ id: -Date.now(), name: 'Freier Betrag', price: v, qty: 1 }); kRender(); $('kCalc').classList.add('hidden'); KC.expr = ''; } } catch (e) {} };
+$('kRepBtn').onclick = kReport;
+$('krClose').onclick = () => $('kRep').classList.add('hidden');
+$('krUndo').onclick = () => { const a = kSales(); const l = a[a.length - 1]; if (!l || new Date(l.at).toDateString() !== new Date().toDateString()) return; if (!$('krUndo').classList.contains('arm')) { $('krUndo').classList.add('arm'); $('krUndo').textContent = 'Wirklich stornieren?'; setTimeout(() => { $('krUndo').classList.remove('arm'); $('krUndo').textContent = 'Letzten Verkauf stornieren'; }, 3000); return; } a.pop(); store.set('kSales', a); $('krUndo').classList.remove('arm'); $('krUndo').textContent = 'Letzten Verkauf stornieren'; kReport(); kRender(); };
+$('kEdPic').onclick = () => $('kEdFile').click();
+$('kEdFile').onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) kPhoto(f); e.target.value = ''; };
+$('kEdCancel').onclick = () => $('kEd').classList.add('hidden');
+$('kEdSave').onclick = () => {
+  const name = $('kEdName').value.trim(), price = parseEur($('kEdPrice').value);
+  if (!name || !price) { say('Bitte Name und Preis eingeben'); return; }
+  K.edit.name = name; K.edit.price = price;
+  const P = kProducts(), i = P.findIndex((p) => p.id === K.edit.id);
+  if (i >= 0) P[i] = K.edit; else P.push(K.edit);
+  try { kSaveProducts(P); } catch (e) { K.edit.img = ''; kSaveProducts(P); say('Foto zu groß – ohne Foto gespeichert'); }
+  $('kEd').classList.add('hidden'); kRender();
+};
+$('kEdDel').onclick = () => { const b = $('kEdDel'); if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Wirklich löschen?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Löschen'; }, 3000); return; } kSaveProducts(kProducts().filter((p) => p.id !== K.edit.id)); K.cart = K.cart.filter((c) => c.id !== K.edit.id); $('kEd').classList.add('hidden'); b.classList.remove('arm'); b.textContent = 'Löschen'; kRender(); };
+kRender();
 </script>
 </body>
 </html>
