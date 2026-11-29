@@ -1367,6 +1367,7 @@ function luigiContext() {
     'Radio: ' + (playing ? 'läuft, ' + STATIONS[station].name : 'aus') + '. Sender: ' + STATIONS.map((x) => x.name).join(', '),
     'Wetter: ' + (weather ? weather.temp + ' Grad, ' + weather.desc : 'unbekannt'),
     'Weihnachten: ' + (window.XMAS_ON ? 'Weihnachtszeit, noch ' + daysToXmas(new Date()) + ' Tage bis Heiligabend, ' + adventSunday() + '. Advent. Du trägst eine Weihnachtsmütze.' : 'nein') + ' Befehle: "adventskalender" öffnet das Türchen, "schlitten" lässt den Schlitten fliegen, "schneesturm", "schneemann" baut einen Schneemann, "schneeballschlacht".',
+    'Kasse heute: ' + (() => { const S = (store.get('kSales', []) || []).filter((x) => new Date(x.at).toDateString() === new Date().toDateString()); return S.length + ' Verkäufe, Umsatz ' + (S.reduce((a, x) => a + x.total, 0) / 100).toFixed(2).replace('.', ',') + ' Euro, Trinkgeld ' + (S.reduce((a, x) => a + (x.tip || 0), 0) / 100).toFixed(2).replace('.', ',') + ' Euro. Produkte: ' + (store.get('kProducts', []) || []).map((x) => x.name + ' ' + (x.price / 100).toFixed(2).replace('.', ',')).join(', '); })(),
     'Material auf der Liste: ' + (mats.slice(0, 25).map((m) => m.qty + '× ' + m.name).join(', ') || 'nichts'),
   ].join('\n');
 }
@@ -1379,6 +1380,7 @@ function luigiExec(cmd) {
     if (m) { const n = +(m[1] || 1), name = m[2].trim().replace(/^./, (x) => x.toUpperCase()); const ex = mats.find((x) => x.name.toLowerCase() === name.toLowerCase()); if (ex) ex.qty += n; else mats.push({ id: Date.now(), name, qty: n, price: 0 }); saveAll(); return; }
     if (lc === 'odin rufen') { $('callBtn').click(); return; }
     if (lc === 'adventskalender') { FX.advent(); return; }
+    if (lc === 'kasse') { show('kasse'); return; }
     if (lc === 'schlitten') { FX.schlitten(); return; }
     if (lc === 'schneesturm') { FX.schneesturm(); return; }
     if (lc === 'schneemann') { buildSnowman(); return; }
@@ -1391,7 +1393,7 @@ async function luigiBrain(q) {
   const sys = 'Du bist Luigi, ein freundlicher kleiner Sprachassistent auf dem Tablet im Bastelraum. Du sprichst mit Mama, die dort bastelt und einen Etsy-Shop mit Handgemachtem betreibt. Ihr Sohn heißt Odin.\n'
     + 'Du kannst das Tablet steuern. Erlaubte Befehle, genau so schreiben:\n'
     + '"timer N minuten", "timer N sekunden", "timer N stunden", "timer stopp", "timer pause", "timer weiter", "stoppuhr start", "stoppuhr stopp", "stoppuhr zurück", '
-    + '"radio an", "radio aus", "radio lauter", "radio leiser", "radio nächster", "radio <Sendername>", "odin rufen", "odin schreiben: <Text>", "material: <Anzahl> <Name>", "material zeigen", "nachtmodus", "startseite", "einstellungen".\n'
+    + '"kasse" (öffnet die Kasse), "radio an", "radio aus", "radio lauter", "radio leiser", "radio nächster", "radio <Sendername>", "odin rufen", "odin schreiben: <Text>", "material: <Anzahl> <Name>", "material zeigen", "nachtmodus", "startseite", "einstellungen".\n'
     + 'Antworte NUR mit JSON: {"say": "kurze Antwort zum Vorlesen", "do": ["befehl", ...]}. "do" ist leer, wenn nichts zu tun ist. '
     + '"say": Deutsch, natürlich, höchstens zwei Sätze, keine Emojis, kein Markdown. Sag ehrlich, wenn du etwas nicht weißt. Erfinde keine Befehle.\n'
     + 'Aktueller Zustand:\n' + luigiContext();
@@ -2060,7 +2062,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.9.0';
+const APP_VERSION = '2.9.1';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -2618,7 +2620,7 @@ function cssOv(cls, ms) { const o = document.createElement('div'); o.className =
 
 /* ---------- Fernsteuerung (von Odins Steuer-Webseite) ---------- */
 const topicStatus = () => 'bastelraum-' + pairKey().toLowerCase() + '-status';
-function remoteState() { return { v: APP_VERSION, app: (window.BastelOS && BastelOS.version) ? BastelOS.version() : null, locked: store.get('appLocked', false), lock: store.get('lockOpts', {}), view, luigi: !luigiIsOff(), radio: !!playing, ai: !!store.get('aiKey', ''), schedules: store.get('schedules', []), xmas: !!window.XMAS_ON, at: Date.now() }; }
+function remoteState() { return { v: APP_VERSION, app: (window.BastelOS && BastelOS.version) ? BastelOS.version() : null, locked: store.get('appLocked', false), lock: store.get('lockOpts', {}), view, luigi: !luigiIsOff(), radio: !!playing, ai: !!store.get('aiKey', ''), schedules: store.get('schedules', []), xmas: !!window.XMAS_ON, kasse: (() => { try { const S = (store.get('kSales', []) || []).filter((x) => new Date(x.at).toDateString() === new Date().toDateString()); return { n: S.length, sum: S.reduce((a, x) => a + x.total, 0), tips: S.reduce((a, x) => a + (x.tip || 0), 0) }; } catch (e) { return null; } })(), at: Date.now() }; }
 function reportStatus(info) { try { fetch(NTFY + topicStatus(), { method: 'POST', body: JSON.stringify({ info: info || '', state: remoteState() }) }).catch(() => {}); } catch (e) {} }
 function remoteCmd(c) {
   if (!c || !c.cmd) return;
@@ -3421,6 +3423,7 @@ function kFinish() {
   K.cart = []; $('kPayOv').classList.add('hidden');
   try { tone([[1046, 0, .12], [1318, .1, .12], [1568, .2, .25]], 'sine', 0.1); } catch (e) {}
   say('Verkauf gespeichert ✓' + (sale.tip ? ' · Trinkgeld ' + keur(sale.tip) : ''));
+  try { reportStatus('Verkauf: ' + keur(sale.total) + (sale.tip ? ' + ' + keur(sale.tip) + ' Trinkgeld' : '')); } catch (e) {}
   kRender();
 }
 

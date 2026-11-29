@@ -283,7 +283,7 @@ const VIEWS = { home: 'Startseite', night: 'Nachtmodus', night2: 'Bildschirmscho
 function showState(st) {
   lastSeen = Date.now();
   const lk = st.locked ? (STYLES.find((x) => x[0] === (st.lock && st.lock.style)) || STYLES[0])[1] : 'nein';
-  $('kv').innerHTML = [['Dashboard', st.v], ['Tablet-App', st.app || '–'], ['Gesperrt', lk], ['Ansicht', VIEWS[st.view] || st.view || '–'], ['Luigi', st.luigi ? 'an' : 'aus'], ['Radio', st.radio ? 'läuft' : 'aus'], ['KI', st.ai ? 'eingerichtet' : 'fehlt'], ['Zeitpläne', st.schedules ? String(st.schedules.length) : '–'], ['Weihnachten', st.xmas ? 'an' : 'aus']].map(([a, b]) => '<span>' + esc(a) + '</span><span>' + esc(b) + '</span>').join('');
+  $('kv').innerHTML = [['Dashboard', st.v], ['Tablet-App', st.app || '–'], ['Gesperrt', lk], ['Ansicht', VIEWS[st.view] || st.view || '–'], ['Luigi', st.luigi ? 'an' : 'aus'], ['Radio', st.radio ? 'läuft' : 'aus'], ['KI', st.ai ? 'eingerichtet' : 'fehlt'], ['Zeitpläne', st.schedules ? String(st.schedules.length) : '–'], ['Weihnachten', st.xmas ? 'an' : 'aus'], ['Kasse heute', st.kasse ? st.kasse.n + ' Verkäufe · ' + (st.kasse.sum / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' }) + (st.kasse.tips ? ' + ' + (st.kasse.tips / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' }) + ' Trinkgeld' : '') : '–']].map(([a, b]) => '<span>' + esc(a) + '</span><span>' + esc(b) + '</span>').join('');
   paintDot();
 }
 function paintDot() {
