@@ -1883,7 +1883,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.7.1';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -2652,6 +2652,7 @@ function snowBurst(n) { for (let i = 0; i < (n || 120); i++) XS.flakes.push(newF
 
 /* ---------- Jingle Bells (gemeinfrei) als Timer-Wecker ---------- */
 function sndJingle() {
+  try { snowBurst(70); } catch (e) {}
   const E = 659.25, G = 783.99, C = 523.25, D = 587.33, F = 698.46, b = .2;
   const seq = [[E, 1], [E, 1], [E, 2], [E, 1], [E, 1], [E, 2], [E, 1], [G, 1], [C, 1.5], [D, .5], [E, 4]];
   let t = 0; const notes = [];

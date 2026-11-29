@@ -344,6 +344,20 @@ if (fromLink) pair(fromLink);
 else if (key) start();
 else show('vPair');
 }
+
+/* Weihnachtszeit: leiser Schnee im Hintergrund */
+(() => {
+  const d = new Date(), m = d.getMonth(), day = d.getDate();
+  if (!((m === 10 && day >= 24) || m === 11 || (m === 0 && day <= 6))) return;
+  const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0';
+  document.body.prepend(c); const cx = c.getContext('2d');
+  const fit = () => { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; }; fit(); addEventListener('resize', fit);
+  const F = Array.from({ length: 50 }, () => ({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2, v: .02 + Math.random() * .04, p: Math.random() * 6 }));
+  let last = 0;
+  const loop = (t) => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000); last = t; cx.clearRect(0, 0, c.width, c.height); cx.fillStyle = 'rgba(255,255,255,.75)';
+    F.forEach((f) => { f.y += f.v * dt; f.p += dt; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); } cx.beginPath(); cx.arc((f.x + Math.sin(f.p) * .012) * c.width, f.y * c.height, f.r * devicePixelRatio, 0, 6.29); cx.fill(); }); };
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
