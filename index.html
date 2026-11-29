@@ -1386,24 +1386,26 @@ async function recordSpeech(ctl) {
   let mr; try { mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); } catch (e) { stream.getTracks().forEach((t) => t.stop()); ac.close(); return null; }
   const chunks = []; mr.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
   const buf = new Float32Array(an.fftSize), t0 = Date.now(), cal = [];
-  let floor = 0.01, spoke = 0, quietSince = 0, done = false, iv = 0;
+  let floor = 0.02, spoke = 0, quietSince = 0, done = false, iv = 0, maxRms = 0;
   return await new Promise((resolve) => {
     const finish = () => { if (done) return; done = true; clearInterval(iv); try { mr.stop(); } catch (e) { resolve(null); } };
     ctl.stop = finish;
     mr.onstop = () => {
       stream.getTracks().forEach((t) => t.stop()); try { ac.close(); } catch (e) {}
       if (ctl.onLevel) ctl.onLevel(0);
-      resolve({ blob: new Blob(chunks, { type: (mr.mimeType || mime || 'audio/webm') }), spoke: spoke >= 3 });
+      resolve({ blob: new Blob(chunks, { type: (mr.mimeType || mime || 'audio/webm') }), spoke: spoke >= 2 || maxRms > 0.012 });
     };
     iv = setInterval(() => {
       if (an.getFloatTimeDomainData) an.getFloatTimeDomainData(buf);
       let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
       const rms = Math.sqrt(sum / buf.length), el = Date.now() - t0;
-      if (el < 400) { cal.push(rms); floor = Math.max(0.006, cal.reduce((x, y) => x + y, 0) / cal.length); return; }
-      if (ctl.onLevel) ctl.onLevel(Math.max(0, Math.min(1, (rms - floor) / (floor * 6))));
-      if (rms > floor * 2.6 + 0.004) { spoke++; quietSince = 0; }
-      else if (spoke >= 3) { if (!quietSince) quietSince = Date.now(); if (Date.now() - quietSince > 1100) finish(); }
-      if (spoke < 3 && el > 6500) finish();
+      // Grundrauschen laufend als Minimum mitführen (nicht nur am Anfang – Mama redet oft sofort los)
+      floor = Math.max(0.003, Math.min(floor * 1.004, rms));
+      if (el > 150) maxRms = Math.max(maxRms, rms);
+      if (ctl.onLevel) ctl.onLevel(Math.max(0, Math.min(1, (rms - floor) / (floor * 5 + 0.01))));
+      if (rms > Math.max(floor * 2.2, floor + 0.006)) { spoke++; quietSince = 0; }
+      else if (spoke >= 2) { if (!quietSince) quietSince = Date.now(); if (Date.now() - quietSince > 1200) finish(); }
+      if (spoke < 2 && el > 6000) finish();
       if (el > (ctl.max || 15000)) finish();
     }, 50);
     mr.start(250);
@@ -2174,7 +2176,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '3.0.0';
+const APP_VERSION = '3.0.1';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
