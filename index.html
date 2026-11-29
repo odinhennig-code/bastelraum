@@ -21,13 +21,28 @@ button{cursor:pointer}
 #xFrost{position:absolute;inset:0;z-index:19;pointer-events:none}
 #xLand{position:absolute;left:0;bottom:0;width:1280px;height:340px;pointer-events:none}
 #sheet,#toast{z-index:34}
+.xCal{position:absolute;inset:0;z-index:957;background:rgba(6,8,12,0);display:flex;align-items:center;justify-content:center;transition:background .35s,opacity .35s;opacity:0}
+.xCal.on{opacity:1;background:rgba(6,8,12,.75)}
+.xcIn{width:900px;border-radius:30px;padding:26px 30px 34px;background:linear-gradient(160deg,#3A1217,#1A2A1F);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55);position:relative;transform:scale(.94);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.xCal.on .xcIn{transform:none}
+.xcHead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}.xcHead b{font-size:26px}.xcHead span{font-size:15px;color:rgba(255,255,255,.6)}
+.xcGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.xcD{all:unset;cursor:pointer;height:84px;border-radius:14px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#B3202B,#7A141E);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 14px rgba(0,0,0,.35)}
+.xcD:nth-child(3n){background:linear-gradient(145deg,#1F7A4A,#124A2C)}.xcD:nth-child(5n){background:linear-gradient(145deg,#C99A2E,#8A6615)}
+.xcD span{font-size:28px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.xcD.open{background:rgba(255,255,255,.06);border-style:dashed}.xcD.open span{color:rgba(255,255,255,.55);font-size:22px}
+.xcD.today{outline:2px solid #FFD24D;outline-offset:2px;animation:xPulse 1.6s ease-in-out infinite}
+@keyframes xPulse{50%{outline-color:rgba(255,210,77,.3)}}
+.xcD.nope{animation:xNope .4s}@keyframes xNope{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+.xcIn em{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-style:normal;font-size:12px;color:rgba(255,255,255,.35)}
+.xNye{background:rgba(0,0,0,.8)}.xNye b{font-size:200px;font-weight:700}.xNye b.ny{font-size:80px}
 .xBall{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;z-index:44;pointer-events:none;background:radial-gradient(circle at 35% 35%,#fff,#DCE6F2 60%,#AFC0D8);box-shadow:0 2px 6px rgba(0,0,0,.35)}
 #xMoon{position:absolute;right:120px;top:70px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFFDF2 0 30%,#EDE6CF 60%,#CFC6AA 100%);box-shadow:0 0 40px 12px rgba(255,248,220,.18),0 0 120px 40px rgba(200,210,255,.08);pointer-events:none}
 #xMoon::before{content:'';position:absolute;left:44px;top:20px;width:12px;height:12px;border-radius:50%;background:rgba(150,140,110,.25);box-shadow:-24px 22px 0 -2px rgba(150,140,110,.2),-6px 34px 0 3px rgba(150,140,110,.14)}
 .xShoot{position:absolute;width:140px;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:rotate(-24deg);opacity:0;animation:xSh 1.4s ease-out forwards;pointer-events:none}
 @keyframes xSh{10%{opacity:1}100%{opacity:0;translate:-260px 120px}}
 body.xmas #stage .glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -18px 30px -24px rgba(215,232,255,.35),0 24px 60px rgba(0,0,0,.35)}
-#xLights{position:absolute;left:0;top:-3px;width:1280px;height:44px;z-index:21;pointer-events:none;transform-origin:50% 0;animation:xSway 9s ease-in-out infinite alternate}
+#xLights{position:absolute;left:0;top:-3px;width:1280px;height:44px;z-index:21;pointer-events:none;transform-origin:50% 0;transition:transform .6s ease-out}
 @keyframes xSway{from{transform:rotate(-.12deg)}to{transform:rotate(.12deg)}}
 #xLights svg{position:absolute;left:0;top:0}
 #xLights .xb{animation:xTw 5s ease-in-out infinite}
@@ -2881,10 +2896,21 @@ function snowFrame(now) {
     if (f.o <= .02) { XS.mid[i] = mkFlake(1); return; }
     cx.globalAlpha = f.o; cx.drawImage(F.c, x - F.s / 2, f.y - F.s / 2);
   });
+  // Kristalle
+  for (let i = XS.crystals.length - 1; i >= 0; i--) { const c = XS.crystals[i]; c.y += c.v * dt; c.x += XS.wind * .9 * dt + Math.sin(c.ph += dt) * .3; c.r += c.vr * dt; if (c.y > 840) { XS.crystals.splice(i, 1); continue; } cx.save(); cx.globalAlpha = .85; cx.translate(c.x, c.y); cx.rotate(c.r); cx.drawImage(CRYSTAL, -c.s / 2, -c.s / 2, c.s, c.s); cx.restore(); }
+  // Lichterkette schwingt im Wind
+  if (!LITE_SNOW) xLights.style.transform = 'rotate(' + (XS.wind * .004).toFixed(3) + 'deg) translateX(' + (XS.wind * .05).toFixed(2) + 'px)';
   // vordere Ebene: groß und unscharf, nah an der Kamera
   XS.front.forEach((f, i) => { move(f, dt); if (f.y > 830 || f.x < -100 || f.x > 1400) { XS.front[i] = mkFlake(2); return; } const F = FLAKE[f.k]; cx.globalAlpha = f.o; cx.drawImage(F.c, f.x + Math.sin(f.ph) * f.sw - F.s / 2, f.y - F.s / 2); });
   cx.globalAlpha = 1;
 }
+for (let i = 0; i < XS.ground.length; i++) { const u = i / XS.ground.length; XS.ground[i] = 3 + 9 * Math.pow(Math.abs(u - .5) * 2, 3) + 1.5 * Math.sin(i * .21) + Math.random(); }
+/* große Schneekristalle, die ab und zu scharf vor der Kamera vorbeischweben */
+const CRYSTAL = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.translate(32, 32); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineCap = 'round';
+  for (let a = 0; a < 6; a++) { g.save(); g.rotate(a * Math.PI / 3); g.lineWidth = 2.2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -27); g.stroke(); g.lineWidth = 1.4; [[-9, 6], [-17, 5], [-23, 3]].forEach(([y, l]) => { g.beginPath(); g.moveTo(0, y); g.lineTo(-l, y - l); g.moveTo(0, y); g.lineTo(l, y - l); g.stroke(); }); g.restore(); }
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(0, 0, 3, 0, 6.29); g.fill(); return c; })();
+XS.crystals = [];
+setInterval(() => { if (XS.run && !LITE_SNOW && XS.crystals.length < 2 && Math.random() < .35) XS.crystals.push({ x: 80 + Math.random() * 1120, y: -40, v: 28 + Math.random() * 18, s: 18 + Math.random() * 16, r: Math.random() * 6, vr: (Math.random() - .5) * .8, ph: Math.random() * 6 }); }, 7000);
 function move(f, dt) { f.y += f.v * dt; f.x += XS.wind * f.d * dt; f.ph += dt * f.fs; }
 function snowBurst(n) { XS.extra = (XS.extra || 0) + (n || 120); setTimeout(() => { XS.extra = Math.max(0, (XS.extra || 0) - (n || 120)); }, 8000); }
 
@@ -2919,6 +2945,7 @@ setInterval(() => { if (!XS.run || !XS.ledges.length) return; const o = {}; XS.l
 /* Antippen schüttelt den Schnee vom Widget */
 document.addEventListener('pointerdown', (e) => {
   if (!XS.run || !XS.ledges.length) return;
+  if (!e.target.closest || !e.target.closest('#stage .glass') || e.target.closest('.xCal,.xDoor,#adm,.rPop,#appLock,#lPanel,#sheet,#lOff')) return;
   const st = $('stage').getBoundingClientRect(), k = st.width / 1280, x = (e.clientX - st.left) / k, y = (e.clientY - st.top) / k;
   const L2 = XS.ledges.find((l) => x > l.x && x < l.x + l.w && y > l.y - 10 && y < l.y + l.hgt); if (!L2) return;
   const near = Math.max(0, 1 - (y - L2.y) / 140);   // nah an der Oberkante → mehr fällt runter
@@ -3023,6 +3050,37 @@ function adventCheck() {
   store.set('adventSeen', key); showAdvent(d.getDate());
 }
 document.addEventListener('pointerdown', () => setTimeout(adventCheck, 400), true);
+
+/* ---------- Adventskalender-Übersicht (Antippen auf die Kerzen) ---------- */
+function showCalendar() {
+  const d = new Date(), today = d.getMonth() === 11 ? d.getDate() : 0;
+  const order = [17, 3, 22, 9, 14, 1, 20, 6, 11, 24, 4, 15, 8, 19, 2, 13, 23, 7, 10, 18, 5, 21, 12, 16];
+  const o = document.createElement('div'); o.className = 'xCal';
+  o.innerHTML = '<div class="xcIn"><div class="xcHead"><b>Adventskalender</b><span>' + (today ? 'Heute ist Türchen ' + Math.min(today, 24) : 'Ab dem 1. Dezember geht jeden Tag ein Türchen auf') + '</span></div><div class="xcGrid">'
+    + order.map((n) => '<button class="xcD' + (n <= today ? ' open' : '') + (n === today ? ' today' : '') + '" data-n="' + n + '"><span>' + n + '</span></button>').join('') + '</div><em>Zum Schließen außerhalb tippen</em></div>';
+  $('stage').appendChild(o); requestAnimationFrame(() => o.classList.add('on'));
+  o.addEventListener('click', (e) => {
+    const b = e.target.closest('.xcD');
+    if (!b) { if (!e.target.closest('.xcIn')) { o.classList.remove('on'); setTimeout(() => o.remove(), 350); } return; }
+    const n = +b.dataset.n;
+    if (n <= today) { o.remove(); showAdvent(n, true); }
+    else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); try { tone([[330, 0, .08], [262, .08, .1]], 'triangle', 0.06); } catch (x) {} }
+  });
+}
+xCandles.style.cursor = 'pointer';
+xCandles.addEventListener('click', (e) => { e.stopPropagation(); showCalendar(); });
+
+/* ---------- Heiligabend-Gruß und Silvester-Countdown ---------- */
+setInterval(() => {
+  if (!window.XMAS_ON) return;
+  const d = new Date();
+  if (d.getMonth() === 11 && d.getDate() === 24 && d.getHours() >= 8 && store.get('xGreet', '') !== d.toDateString() && !store.get('appLocked', false)) { store.set('xGreet', d.toDateString()); FX.weihnachtsgruss(); }
+  if (d.getMonth() === 11 && d.getDate() === 31 && d.getHours() === 23 && d.getMinutes() === 59 && d.getSeconds() >= 50 && !XS.nye) {
+    XS.nye = true; const ov = cssOv('xNye', 12000);
+    const tick = () => { const s2 = 60 - new Date().getSeconds(); if (s2 > 0 && s2 <= 10 && new Date().getMinutes() === 59) { ov.innerHTML = '<b>' + s2 + '</b>'; setTimeout(tick, 250); } else { ov.innerHTML = '<b class="ny">Frohes neues Jahr!</b>'; FX.feuerwerk(); setTimeout(() => FX.feuerwerk(), 2500); setTimeout(() => FX.konfetti(), 1200); } };
+    tick();
+  }
+}, 1000);
 
 /* ---------- Weihnachts-Animationen (auch für die Steuer-Seite) ---------- */
 FX.schlitten = () => {
