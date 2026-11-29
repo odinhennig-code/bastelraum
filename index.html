@@ -2064,7 +2064,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.9.2';
+const APP_VERSION = '2.9.3';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -3507,6 +3507,9 @@ $('kEdSave').onclick = () => {
 };
 $('kEdDel').onclick = () => { const b = $('kEdDel'); if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'Wirklich löschen?'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Löschen'; }, 3000); return; } kSaveProducts(kProducts().filter((p) => p.id !== K.edit.id)); K.cart = K.cart.filter((c) => c.id !== K.edit.id); $('kEd').classList.add('hidden'); b.classList.remove('arm'); b.textContent = 'Löschen'; kRender(); };
 kRender();
+
+/* Offline-Modus: Dashboard läuft auch ohne Internet weiter (Weihnachtsmarkt) */
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 </script>
 </body>
 </html>
