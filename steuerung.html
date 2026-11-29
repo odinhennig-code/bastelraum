@@ -36,8 +36,8 @@ textarea.field{resize:vertical;min-height:70px}
 .btn:hover{background:rgba(255,255,255,.12)}.btn:active{transform:scale(.98)}
 .btn.main{background:#fff;color:#111;border-color:#fff}.btn.main:hover{background:#e8e8e8}
 .btn.warn{color:#FF9A8F}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tile{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:12px;padding:13px 10px;font-size:14px;cursor:pointer;text-align:center;transition:all .15s}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:12px;padding:13px 6px;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:center;transition:all .15s}
 .tile:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2)}
 .tile small{display:block;font-size:11.5px;color:rgba(255,255,255,.4);margin-top:3px}
 .preview{margin-top:16px;aspect-ratio:16/10;border-radius:12px;background:#0B0C0F;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding:0 30px;position:relative;overflow:hidden}
@@ -49,6 +49,7 @@ textarea.field{resize:vertical;min-height:70px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
 .kv span:nth-child(odd){color:rgba(255,255,255,.45)}
 .pair{max-width:420px;margin:12vh auto 0}
+.xcard{background:linear-gradient(160deg,rgba(179,32,43,.16),rgba(30,122,74,.12));border-color:rgba(255,255,255,.1)}
 .hidden{display:none!important}
 .range{width:100%;accent-color:#fff}
 .sch{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:9px}
@@ -60,7 +61,7 @@ textarea.field{resize:vertical;min-height:70px}
 .empty{font-size:13px;color:rgba(255,255,255,.35);padding:4px 0 2px}
 .grid>*{min-width:0}
 @media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:700px){.wrap{padding:18px 14px 40px}.tiles{grid-template-columns:repeat(2,1fr)}header{flex-direction:column;align-items:flex-start;gap:10px}.day{width:30px}}
+@media (max-width:700px){.wrap{padding:18px 14px 40px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}header{flex-direction:column;align-items:flex-start;gap:10px}.day{width:30px}}
 </style>
 </head>
 <body>
@@ -120,6 +121,12 @@ textarea.field{resize:vertical;min-height:70px}
         <div class="row"><button id="msgBtn" class="btn">Als Karte</button><button id="popBtn" class="btn main">Vollbild</button></div>
         <div class="row" style="margin-top:10px"><button id="sayBtn" class="btn">Von Luigi vorlesen lassen</button></div>
       </div>
+      <div class="card xcard">
+        <h2>Weihnachten</h2>
+        <div class="hint">Schnee auf den Widgets, Lichterkette, Adventskranz, Adventskalender.</div>
+        <div class="chips" id="xmasMode"></div>
+        <div class="tiles" id="xAnims" style="margin-top:14px"></div>
+      </div>
       <div class="card">
         <h2>Animationen</h2>
         <div class="hint">Wird sofort auf dem Tablet abgespielt.</div>
@@ -178,6 +185,8 @@ const ICONS = {
   sync: '<path d="M21 12a9 9 0 0 1-15.5 6.3M3 12A9 9 0 0 1 18.5 5.7"/><path d="M21 4v5h-5M3 20v-5h5"/>',
   ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  tree: '<path d="M12 2l3 5h-2l4 6h-2.5l4.5 6H5l4.5-6H7l4-6H9z"/><path d="M12 19v3"/>',
+  gift: '<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 0 6-1.5S14 5 12 9z"/>',
 };
 const STYLES = [
   ['standard', 'Gesperrt', 'lock', 'App vorübergehend gesperrt', 'Bitte fragen Sie einen Systemadministrator.'],
@@ -187,6 +196,8 @@ const STYLES = [
   ['pause', 'Pause', 'cup', 'Pause', 'Zeit für eine kleine Pause.'],
   ['sicherheit', 'Sicherheit', 'shield', 'Sicherheitssperre', 'Ungewöhnliche Aktivität erkannt. Das Gerät wurde vorsorglich gesperrt.'],
   ['feierabend', 'Feierabend', 'moon', 'Feierabend', 'Der Bastelraum hat für heute geschlossen.'],
+  ['weihnachten', 'Weihnachtspause', 'tree', 'Frohe Weihnachten', 'Der Bastelraum macht Weihnachtspause. Schöne Feiertage!'],
+  ['bescherung', 'Bescherung', 'gift', 'Bescherung läuft', 'Bitte nicht stören – hier wird gerade eingepackt.'],
   ['gesperrt', 'Zugriff verweigert', 'ban', 'Zugriff verweigert', 'Dieses Gerät wurde von der Verwaltung gesperrt.'],
   ['ueberwacht', 'Fernprüfung', 'eye', 'Gerät wird überprüft', 'Eine Fernprüfung läuft. Bitte nichts antippen.'],
 ];
@@ -217,6 +228,13 @@ $('sayBtn').onclick = () => { const t = [$('mTitle').value.trim(), $('mText').va
 /* ---------- Animationen ---------- */
 [['konfetti', 'Konfetti'], ['feuerwerk', 'Feuerwerk'], ['herzen', 'Herzen'], ['schnee', 'Schnee'], ['sterne', 'Sternenhimmel'], ['regenbogen', 'Regenbogen'], ['puls', 'Lichtpuls'], ['glitch', 'Glitch'], ['wackeln', 'Wackeln'], ['blackout', 'Blackout'], ['scan', 'Systemscan'], ['neustart', 'Fake-Neustart'], ['update', 'Fake-Update'], ['deaktiviert', 'Luigi deaktiviert']].forEach(([n, l]) => {
   const b = document.createElement('button'); b.className = 'tile'; b.textContent = l; b.onclick = () => send({ cmd: 'anim', name: n }, 'Animation: ' + l); $('anims').appendChild(b);
+});
+
+/* ---------- Weihnachten ---------- */
+let xm = store.get('xm', 'auto');
+chips($('xmasMode'), [['Automatisch', 'auto'], ['Immer an', 'on'], ['Aus', 'off']], () => xm, (v) => { xm = v; store.set('xm', v); send({ cmd: 'xmas', mode: v }, 'Weihnachtsmodus: ' + v); });
+[['schlitten', 'Schlitten'], ['schneesturm', 'Schneesturm'], ['geschenke', 'Geschenkregen'], ['advent', 'Adventstürchen'], ['weihnachtsgruss', 'Weihnachtsgruß']].forEach(([n, l]) => {
+  const b = document.createElement('button'); b.className = 'tile'; b.textContent = l; b.onclick = () => send({ cmd: 'anim', name: n }, 'Weihnachten: ' + l); $('xAnims').appendChild(b);
 });
 
 /* ---------- Tablet ---------- */
@@ -257,7 +275,7 @@ const VIEWS = { home: 'Startseite', night: 'Nachtmodus', night2: 'Bildschirmscho
 function showState(st) {
   lastSeen = Date.now();
   const lk = st.locked ? (STYLES.find((x) => x[0] === (st.lock && st.lock.style)) || STYLES[0])[1] : 'nein';
-  $('kv').innerHTML = [['Dashboard', st.v], ['Tablet-App', st.app || '–'], ['Gesperrt', lk], ['Ansicht', VIEWS[st.view] || st.view || '–'], ['Luigi', st.luigi ? 'an' : 'aus'], ['Radio', st.radio ? 'läuft' : 'aus'], ['KI', st.ai ? 'eingerichtet' : 'fehlt'], ['Zeitpläne', st.schedules ? String(st.schedules.length) : '–']].map(([a, b]) => '<span>' + esc(a) + '</span><span>' + esc(b) + '</span>').join('');
+  $('kv').innerHTML = [['Dashboard', st.v], ['Tablet-App', st.app || '–'], ['Gesperrt', lk], ['Ansicht', VIEWS[st.view] || st.view || '–'], ['Luigi', st.luigi ? 'an' : 'aus'], ['Radio', st.radio ? 'läuft' : 'aus'], ['KI', st.ai ? 'eingerichtet' : 'fehlt'], ['Zeitpläne', st.schedules ? String(st.schedules.length) : '–'], ['Weihnachten', st.xmas ? 'an' : 'aus']].map(([a, b]) => '<span>' + esc(a) + '</span><span>' + esc(b) + '</span>').join('');
   paintDot();
 }
 function paintDot() {
