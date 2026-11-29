@@ -1949,7 +1949,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.8.3';
+const APP_VERSION = '2.8.4';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -2859,7 +2859,10 @@ function drawCap(cx, L2, t) {
 }
 function drawIcicles(cx, L2, t, dt) {
   const by = L2.y + L2.hgt;
+  const tmp = weather ? weather.temp : 1;
   L2.icicles.forEach((ic) => {
+    ic.max = ic.max || ic.len * 1.6; ic.min = ic.min || ic.len * .5;
+    ic.len += dt * (tmp <= 0 ? .02 : tmp >= 4 ? -.03 : 0) * (L2.warm ? -8 : 1); ic.len = Math.max(ic.min, Math.min(ic.max, ic.len));
     const g = cx.createLinearGradient(0, by, 0, by + ic.len);
     g.addColorStop(0, 'rgba(235,245,255,.85)'); g.addColorStop(.6, 'rgba(200,225,250,.55)'); g.addColorStop(1, 'rgba(200,225,250,.08)');
     cx.fillStyle = g; cx.beginPath(); cx.moveTo(ic.px - ic.wd, by - .5); cx.quadraticCurveTo(ic.px - ic.wd * .35, by + ic.len * .5, ic.px, by + ic.len); cx.quadraticCurveTo(ic.px + ic.wd * .4, by + ic.len * .45, ic.px + ic.wd, by - .5); cx.closePath(); cx.fill();
@@ -2942,6 +2945,10 @@ function snowFrame(now) {
   for (let i = XS.crystals.length - 1; i >= 0; i--) { const c = XS.crystals[i]; c.y += c.v * dt; c.x += XS.wind * .9 * dt + Math.sin(c.ph += dt) * .3; c.r += c.vr * dt; if (c.y > 840) { XS.crystals.splice(i, 1); continue; } cx.save(); cx.globalAlpha = .85; cx.translate(c.x, c.y); cx.rotate(c.r); cx.drawImage(CRYSTAL, -c.s / 2, -c.s / 2, c.s, c.s); cx.restore(); }
   // Lichterkette schwingt im Wind
   if (!snowLow()) xLights.style.transform = 'rotate(' + (XS.wind * .004).toFixed(3) + 'deg) translateX(' + (XS.wind * .05).toFixed(2) + 'px)';
+  // Flocken, die auf der Scheibe landen und schmelzen
+  XS.stuck = XS.stuck || [];
+  if (!snowLow() && XS.stuck.length < 4 && Math.random() < dt * .12) XS.stuck.push({ x: 60 + Math.random() * 1160, y: 60 + Math.random() * 680, s: 10 + Math.random() * 10, r: Math.random() * 6, life: 1 });
+  for (let i = XS.stuck.length - 1; i >= 0; i--) { const st2 = XS.stuck[i]; st2.life -= dt / 4.5; if (st2.life <= 0) { XS.stuck.splice(i, 1); continue; } const a = st2.life > .85 ? (1 - st2.life) / .15 : st2.life; cx.save(); cx.globalAlpha = a * .75; cx.translate(st2.x, st2.y); cx.rotate(st2.r); const sz = st2.s * (.6 + .4 * Math.min(1, st2.life * 1.5)); cx.drawImage(CRYSTAL, -sz / 2, -sz / 2, sz, sz); if (st2.life < .45) { cx.globalAlpha = (.45 - st2.life) * .8; cx.fillStyle = 'rgba(220,235,255,.5)'; cx.beginPath(); cx.arc(0, 0, sz * .35, 0, 6.29); cx.fill(); } cx.restore(); }
   // vordere Ebene: groß und unscharf, nah an der Kamera
   XS.front.forEach((f, i) => { move(f, dt); if (f.y > 830 || f.x < -100 || f.x > 1400) { XS.front[i] = mkFlake(2); return; } const F = FLAKE[f.k]; cx.globalAlpha = f.o; cx.drawImage(F.c, f.x + Math.sin(f.ph) * f.sw - F.s / 2, f.y - F.s / 2); });
   cx.globalAlpha = 1;
