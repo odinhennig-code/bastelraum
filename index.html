@@ -337,7 +337,13 @@ header{display:flex;justify-content:space-between;align-items:flex-start}
 .kpLine{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0}.kpLine span{color:rgba(255,255,255,.6);font-size:16px}.kpLine b{font-size:26px}.kpLine.big b{font-size:38px;color:#FFC56B}
 #kpChange.ok{color:#7CE38B;font-size:40px}#kpChange.miss{color:#FF9A8F}
 #kpQuick{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}#kpQuick button,#kpTips button{height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:14.5px}
-#kpParts{display:flex;flex-wrap:wrap;gap:8px;min-height:10px;margin:4px 0 10px}
+#kpParts{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end;min-height:10px;margin:6px 0 12px}
+.mGroup{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.mGroup em{font-style:normal;font-size:12.5px;color:rgba(255,255,255,.7)}
+.mGroup .mNote{height:66px;width:auto;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.mPile{display:flex;align-items:flex-end}.mPile .mNote+.mNote{margin-left:-100px;transform:translate(0,-8px) rotate(-3deg)}.mPile .mCoin+.mCoin{margin-left:-26px}
+.mCoin{border-radius:50%;object-fit:cover;transform:scale(1.08);box-shadow:0 3px 8px rgba(0,0,0,.5);background:#888}
+
 #kpParts span{display:flex;align-items:center;gap:4px}
 #kpParts .note i{font-style:normal;display:flex;align-items:center;justify-content:center;width:62px;height:34px;border-radius:5px;background:linear-gradient(135deg,#7FB6E8,#4E7FB8);color:#fff;font-weight:700;font-size:13px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
 #kpParts .coin i{font-style:normal;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F3DA8A,#C9A43E);color:#3a2a06;font-weight:700;font-size:11px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
@@ -2081,7 +2087,7 @@ setInterval(() => {
 /* =========================================================
    LIVE-UPDATES: neue Version auf GitHub -> automatisch neu laden
    ========================================================= */
-const APP_VERSION = '2.9.5';
+const APP_VERSION = '2.9.6';
 let updating = false;
 async function checkUpdate() {
   if (updating) return;
@@ -3404,6 +3410,21 @@ function kPhoto(file) {
 
 /* ---------- Bezahlen: gegeben, Rückgeld, Trinkgeld ---------- */
 const DENOMS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+// echte Euro-Bilder (Wikimedia Commons, Banknoten mit „Specimen“-Aufdruck)
+const MONEY_F = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+const MONEY = {
+  5000: ['EUR_50_obverse_(2017_issue).png', 0], 2000: ['The_Europa_series_20_€_obverse_side.jpg', 0], 1000: ['EUR_10_obverse_(2014_issue).png', 0], 500: ['EUR_5_obverse_(2013_issue).png', 0],
+  200: ['2_Euro_common_face_(Old_Design)_(5133941308).jpg', 25.75], 100: ['Euro_1_coin.gif', 23.25], 50: ['Euro_50_cent.gif', 24.25], 20: ['Euro_20_cent.gif', 22.25],
+  10: ['Euro_10_cent.gif', 19.75], 5: ['Euro_5_cent.gif', 21.25], 2: ['Euro_2_cent.gif', 18.75], 1: ['Euro_1_cent.gif', 16.25],
+};
+const moneySrc = (d) => MONEY_F + encodeURIComponent(MONEY[d][0]) + '?width=' + (d >= 500 ? 260 : 120);
+function moneyImg(d) {
+  const mm = MONEY[d][1], lab = d >= 100 ? d / 100 + ' €' : d + ' Cent';
+  if (!mm) return '<img class="mNote" src="' + moneySrc(d) + '" alt="' + lab + '">';
+  const px = Math.round(mm * 2.3);
+  return '<img class="mCoin" src="' + moneySrc(d) + '" alt="' + lab + '" style="width:' + px + 'px;height:' + px + 'px">';
+}
+setTimeout(() => Object.keys(MONEY).forEach((d) => { const i = new Image(); i.src = moneySrc(+d); }), 4000);   // vorladen, damit es offline klappt
 function changeParts(c) { const out = []; DENOMS.forEach((d) => { const n = Math.floor(c / d); if (n) { out.push([d, n]); c -= n * d; } }); return out; }
 function kOpenPay() {
   if (!K.cart.length) return;
@@ -3418,7 +3439,7 @@ function kPayRender() {
   const enough = given >= total && given > 0, change = Math.max(0, given - total - K.tip);
   $('kpChange').textContent = enough ? keur(change) : given ? 'noch ' + keur(total - given) : '–';
   $('kpChange').className = enough ? 'ok' : given ? 'miss' : '';
-  $('kpParts').innerHTML = enough && change ? changeParts(change).map(([d, n]) => '<span class="' + (d >= 500 ? 'note' : 'coin') + (d >= 100 && d < 500 ? ' bi' : '') + (d < 10 ? ' cu' : '') + '"><i>' + (d >= 100 ? d / 100 : d) + (d >= 100 ? ' €' : ' ct') + '</i>' + (n > 1 ? '<b>×' + n + '</b>' : '') + '</span>').join('') : '';
+  $('kpParts').innerHTML = enough && change ? changeParts(change).map(([d, n]) => '<span class="mGroup' + (d >= 500 ? ' notes' : '') + '"><span class="mPile">' + Array.from({ length: n }, () => moneyImg(d)).join('') + '</span><em>' + n + ' × ' + (d >= 100 ? d / 100 + ' €' : d + ' Cent') + '</em></span>').join('') : '';
   $('kpTips').innerHTML = ''; $('kpTipInfo').textContent = '';
   document.querySelectorAll('#kpMode button').forEach((b) => b.classList.toggle('on', b.dataset.m === K.mode));
   $('kPayOv').classList.toggle('kCard', K.mode === 'karte');
